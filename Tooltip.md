@@ -89,10 +89,10 @@ Returns the total number of columns of the tooltip.
 
 @_return_ `columnCount` — The number of columns added using :SetColumnLayout or :AddColumn.
 
-## GetDefaultProvider
+## GetDefaultCellProvider
 
 ```lua
-(method) LibQTip-2.0.Tooltip:GetDefaultProvider()
+(method) LibQTip-2.0.Tooltip:GetDefaultCellProvider()
   -> LibQTip-2.0.CellProvider
 ```
 
