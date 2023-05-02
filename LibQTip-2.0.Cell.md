@@ -1,4 +1,4 @@
-# LibQTip-2.0.Cell Methods
+# Methods
 
 ## GetContentHeight
 
@@ -528,7 +528,7 @@ Sets the text color for the Cell.
 
 @_param_ `a` — Alpha level of the Cell's text. Defaults to 1.
 
-# LibQTip-2.0.Cell Fields
+# Fields
 
 ## CellProvider
 
