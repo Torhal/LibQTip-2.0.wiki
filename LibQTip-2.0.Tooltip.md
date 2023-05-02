@@ -1,4 +1,4 @@
-# LibQTip-2.0.Tooltip Methods
+# Methods
 
 ## AddColumn
 
@@ -343,7 +343,7 @@ Resizes the tooltip to fit the screen and show a scrollbar if needed.
 
 @_param_ `maxHeight` — Maximum tooltip height in pixels.
 
-# LibQTip-2.0.Tooltip Fields
+# Fields
 
 ## AutoHideTimerFrame
 
