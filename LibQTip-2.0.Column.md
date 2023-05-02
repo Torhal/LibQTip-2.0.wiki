@@ -1,4 +1,4 @@
-# LibQTip-2.0.Column Methods
+# Methods
 
 ## GetCell
 
@@ -70,7 +70,7 @@ Sets the text color for every Cell in the Column.
 
 @_param_ `a` — Alpha level of the Cell's text. Defaults to 1.
 
-# LibQTip-2.0.Column Fields
+# Fields
 
 ## Cells
 
