@@ -223,31 +223,29 @@ Define the CellProvider to be used for all cell functionality.
 
 @_param_ `cellProvider` — The new default CellProvider.
 
-## SetFont
+## SetDefaultFont
+
 
 ```lua
-(method) LibQTip-2.0.Tooltip:SetFont(font: Font|FontObject)
+(method) LibQTip-2.0.Tooltip:SetDefaultFont(font: Font|FontObject)
   -> LibQTip-2.0.Tooltip
 ```
 
-Define the font used when adding new lines.
+ Define the font used when adding new lines.
 
-@_param_ `font` — The new default font.
+@*param* `font` — The new default font.
 
-[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
+## SetDefaultHeaderFont
 
-## SetHeaderFont
 
 ```lua
-(method) LibQTip-2.0.Tooltip:SetHeaderFont(font: Font|FontObject)
+(method) LibQTip-2.0.Tooltip:SetDefaultHeaderFont(font: Font|FontObject)
   -> LibQTip-2.0.Tooltip
 ```
 
-Define the font used when adding new header lines.
+ Define the font used when adding new header lines.
 
-@_param_ `font` — The new default font.
-
-[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
+@*param* `font` — The new default font.
 
 ## SetHighlightTexCoord
 
