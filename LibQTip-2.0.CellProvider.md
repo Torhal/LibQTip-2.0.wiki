@@ -1,4 +1,4 @@
-# LibQTip-2.0.CellProvider Methods
+# Methods
 
 ## AcquireCell
 
@@ -45,7 +45,7 @@ Release a cell that LibQTip is no longer using. The cell has already been hidden
 
 @_param_ `cell` — The cell to release.
 
-# LibQTip-2.0.CellProvider Fields
+# Fields
 
 ## CellHeap
 
