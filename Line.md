@@ -13,12 +13,6 @@
 
 @_param_ `cellProvider` — CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider.
 
-## Height
-
-```lua
-number
-```
-
 ## ReleaseCell
 
 ```lua
@@ -96,6 +90,12 @@ Sets the text color for every Cell in the Line.
 ```
 
 Cells indexed by Column.
+
+## Height
+
+```lua
+number
+```
 
 ## Index
 
