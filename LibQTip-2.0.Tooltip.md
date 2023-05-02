@@ -98,23 +98,25 @@ Returns the total number of columns of the tooltip.
 
 Return the CellProvider used for cell functionality.
 
-## GetFont
+## GetDefaultFont
+
 
 ```lua
-(method) LibQTip-2.0.Tooltip:GetFont()
+(method) LibQTip-2.0.Tooltip:GetDefaultFont()
   -> Font
 ```
 
-Return the font used for regular lines.
+ Return the font used for regular lines.
 
-## GetHeaderFont
+## GetDefaultHeaderFont
+
 
 ```lua
-(method) LibQTip-2.0.Tooltip:GetHeaderFont()
+(method) LibQTip-2.0.Tooltip:GetDefaultHeaderFont()
   -> Font
 ```
 
-Return the font used for header lines.
+ Return the font used for header lines.
 
 ## GetLine
 
