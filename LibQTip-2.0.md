@@ -82,24 +82,6 @@ Return an acquired tooltip to the heap. The tooltip is cleared and hidden.
 
 @_param_ `tooltip` — The tooltip to release. Any invalid values are silently ignored.
 
-## ScriptManager
-
-```lua
-LibQTip-2.0.ScriptManager
-```
-
-## TooltipManager
-
-```lua
-LibQTip-2.0.TooltipManager
-```
-
-## Version
-
-```lua
-table
-```
-
 # LibQTip-2.0 Internals
 
 ## CellMetatable
@@ -142,5 +124,23 @@ LibQTip-2.0.CellProvider
 
 ```lua
 table<"__index", Frame>
+```
+
+## ScriptManager
+
+```lua
+LibQTip-2.0.ScriptManager
+```
+
+## TooltipManager
+
+```lua
+LibQTip-2.0.TooltipManager
+```
+
+## Version
+
+```lua
+table
 ```
 
