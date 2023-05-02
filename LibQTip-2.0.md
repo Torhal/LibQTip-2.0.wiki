@@ -1,4 +1,4 @@
-# LibQTip-2.0 Methods
+# Methods
 
 ## Acquire
 
@@ -82,7 +82,7 @@ Return an acquired tooltip to the heap. The tooltip is cleared and hidden.
 
 @_param_ `tooltip` — The tooltip to release. Any invalid values are silently ignored.
 
-# LibQTip-2.0 Internals
+# Internals
 
 ## CellMetatable
 
