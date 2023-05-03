@@ -1,5 +1,3 @@
-# Methods
-
 ## GetContentHeight
 
 ```lua
