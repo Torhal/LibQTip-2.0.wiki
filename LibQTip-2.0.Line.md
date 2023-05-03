@@ -81,39 +81,3 @@ Sets the text color for every Cell in the Line.
 
 @_param_ `a` — Alpha level of the Line's text. Defaults to 1.
 
-# Fields
-
-## Cells
-
-```lua
-(LibQTip-2.0.Cell|nil)[]
-```
-
-Cells indexed by Column.
-
-## Height
-
-```lua
-number
-```
-
-## Index
-
-```lua
-integer
-```
-
-The Line's index on its Tooltip
-
-## IsHeader
-
-```lua
-true?
-```
-
-## Tooltip
-
-```lua
-LibQTip-2.0.Tooltip
-```
-
