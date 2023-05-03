@@ -11,15 +11,6 @@
 
 @_param_ `cellProvider` — CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider.
 
-## ReleaseCell
-
-```lua
-(method) LibQTip-2.0.Line:ReleaseCell(columnIndex: integer)
-  -> line: LibQTip-2.0.Line
-```
-
-@_param_ `columnIndex` — Column index for the Cell.
-
 ## SetColor
 
 ```lua
