@@ -1,5 +1,3 @@
-# Methods
-
 ## AcquireCell
 
 ```lua
@@ -44,30 +42,4 @@ Return an iterator on currently acquired cells.
 Release a cell that LibQTip is no longer using. The cell has already been hidden, unanchored and orphaned by LibQTip.
 
 @_param_ `cell` — The cell to release.
-
-# Fields
-
-## CellHeap
-
-```lua
-LibQTip-2.0.Cell[]
-```
-
-## CellMetatable
-
-```lua
-table<"__index", LibQTip-2.0.Cell>
-```
-
-## CellPrototype
-
-```lua
-LibQTip-2.0.Cell
-```
-
-## Cells
-
-```lua
-table<LibQTip-2.0.Cell, true|nil>
-```
 
