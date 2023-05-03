@@ -1,6 +1,4 @@
-# Methods
-
-## Acquire
+# Acquire
 
 ```lua
 (method) LibQTip-2.0:Acquire(key: string, numColumns?: number, ...JustifyH)
