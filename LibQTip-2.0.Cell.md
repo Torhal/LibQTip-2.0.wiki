@@ -1,3 +1,5 @@
+# Cell
+
 ## GetContentHeight
 
 ```lua
