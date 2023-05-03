@@ -69,39 +69,3 @@ Sets the text color for every Cell in the Column.
 @_param_ `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
 
 @_param_ `a` — Alpha level of the Cell's text. Defaults to 1.
-
-# Fields
-
-## Cells
-
-```lua
-LibQTip-2.0.Cell[]
-```
-
-Cells indexed by Line.
-
-## HorizontalJustification
-
-```lua
-JustifyH
-```
-
-## Index
-
-```lua
-integer
-```
-
-The Column's index on its Tooltip
-
-## Tooltip
-
-```lua
-LibQTip-2.0.Tooltip
-```
-
-## Width
-
-```lua
-number
-```
