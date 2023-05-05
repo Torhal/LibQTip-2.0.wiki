@@ -97,7 +97,7 @@ Invoked when the Cell is released back to its CellProvider.
 
 Sets the number of Columns the Cell will span. Defaults to 1.
 
-@_param_ `size` — The number of Columns the Cell will span.
+@_param_ `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from rightmost Column and update the ColSpan to its effective value.
 
 ## SetColor
 
