@@ -15,11 +15,11 @@
   2. columnIndex: number
 ```
 
-Returns the cell's position within the containing tooltip.
+Returns the Cell's position within the containing Tooltip.
 
-@_return_ `lineIndex` — The line index of cell.
+@_return_ `lineIndex` — The Line index of Cell.
 
-@_return_ `columnIndex` — The column index of cell.
+@_return_ `columnIndex` — The Column index of Cell.
 
 ## GetSize
 
@@ -35,6 +35,43 @@ Returns the size of the Cell.
 
 @_return_ `height` — The height of the Cell.
 
+## GetText
+
+```lua
+(method) LibQTip-2.0.Cell:GetText()
+  -> string
+```
+
+Returns the text of the Cell.
+
+## GetTextColor
+
+```lua
+(method) LibQTip-2.0.Cell:GetTextColor()
+  -> r: number
+  2. g: number
+  3. b: number
+  4. a: number
+```
+
+Returns the text color of the Cell.
+
+@_return_ `r` — Red color value of the Cell's text.
+
+@_return_ `g` — Green color value of the Cell's text.
+
+@_return_ `b` — Blue color value of the Cell's text.
+
+@_return_ `a` — Alpha level of the Cell's text.
+
+## OnContentChanged
+
+```lua
+(method) LibQTip-2.0.Cell:OnContentChanged()
+```
+
+Invoked when the Cell's content changes.
+
 ## OnCreation
 
 ```lua
@@ -48,6 +85,19 @@ This method is called on newly created Cells for initialization.
 ```lua
 (method) LibQTip-2.0.Cell:OnRelease()
 ```
+
+Invoked when the Cell is released back to its CellProvider.
+
+## SetColSpan
+
+```lua
+(method) LibQTip-2.0.Cell:SetColSpan(size: integer)
+  -> cell: LibQTip-2.0.Cell
+```
+
+Sets the number of Columns the Cell will span. Defaults to 1.
+
+@_param_ `size` — The number of Columns the Cell will span.
 
 ## SetColor
 
@@ -73,367 +123,7 @@ Sets the background color for the Cell.
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `font` — The rendering font. Defaults to regular or header font, depending on the cell's designation.
-
-[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
-
-```lua
-font:
-    | "AchievementCriteriaFont"
-    | "AchievementDateFont"
-    | "AchievementDescriptionFont"
-    | "AchievementFont_Small"
-    | "AchievementPointsFont"
-    | "AchievementPointsFontSmall"
-    | "ArtifactAppearanceSetHighlightFont"
-    | "ArtifactAppearanceSetNormalFont"
-    | "BossEmoteNormalHuge"
-    | "ChatBubbleFont"
-    | "ChatFontNormal"
-    | "ChatFontSmall"
-    | "CombatLogFont"
-    | "CombatTextFont"
-    | "CombatTextFontOutline"
-    | "CommentatorCCFont"
-    | "CommentatorDampeningFont"
-    | "CommentatorFontMedium"
-    | "CommentatorFontSmall"
-    | "CommentatorTeamNameFont"
-    | "CommentatorTeamScoreFont"
-    | "CommentatorVictoryFanfare"
-    | "CommentatorVictoryFanfareTeam"
-    | "ConsoleFontNormal"
-    | "ConsoleFontSmall"
-    | "CoreAbilityFont"
-    | "DestinyFontHuge"
-    | "DestinyFontLarge"
-    | "DestinyFontMed"
-    | "DialogButtonHighlightText"
-    | "DialogButtonNormalText"
-    | "ErrorFont"
-    | "Fancy12Font"
-    | "Fancy14Font"
-    | "Fancy16Font"
-    | "Fancy18Font"
-    | "Fancy20Font"
-    | "Fancy22Font"
-    | "Fancy24Font"
-    | "Fancy27Font"
-    | "Fancy30Font"
-    | "Fancy32Font"
-    | "Fancy48Font"
-    | "FocusFontSmall"
-    | "FriendsFont_11"
-    | "FriendsFont_Large"
-    | "FriendsFont_Normal"
-    | "FriendsFont_Small"
-    | "FriendsFont_UserText"
-    | "Game10Font_o1"
-    | "Game11Font"
-    | "Game11Font_o1"
-    | "Game11Font_Shadow"
-    | "Game120Font"
-    | "Game12Font"
-    | "Game12Font_o1"
-    | "Game13Font"
-    | "Game13Font_o1"
-    | "Game13FontShadow"
-    | "Game15Font"
-    | "Game15Font_o1"
-    | "Game16Font"
-    | "Game17Font_Shadow"
-    | "Game18Font"
-    | "Game20Font"
-    | "Game24Font"
-    | "Game27Font"
-    | "Game30Font"
-    | "Game32Font"
-    | "Game32Font_Shadow2"
-    | "Game36Font"
-    | "Game36Font_Shadow2"
-    | "Game40Font"
-    | "Game40Font_Shadow2"
-    | "Game42Font"
-    | "Game46Font"
-    | "Game46Font_Shadow2"
-    | "Game48Font"
-    | "Game48FontShadow"
-    | "Game52Font_Shadow2"
-    | "Game58Font_Shadow2"
-    | "Game60Font"
-    | "Game69Font_Shadow2"
-    | "Game72Font"
-    | "Game72Font_Shadow"
-    | "GameFont72Highlight"
-    | "GameFont72HighlightShadow"
-    | "GameFont72Normal"
-    | "GameFont72NormalShadow"
-    | "GameFont_Gigantic"
-    | "GameFontBlack"
-    | "GameFontBlackMedium"
-    | "GameFontBlackSmall"
-    | "GameFontBlackSmall2"
-    | "GameFontBlackTiny"
-    | "GameFontBlackTiny2"
-    | "GameFontDarkGraySmall"
-    | "GameFontDisable"
-    | "GameFontDisableHuge"
-    | "GameFontDisableLarge"
-    | "GameFontDisableLeft"
-    | "GameFontDisableMed2"
-    | "GameFontDisableMed3"
-    | "GameFontDisableOutline22"
-    | "GameFontDisableSmall"
-    | "GameFontDisableSmall2"
-    | "GameFontDisableSmallLeft"
-    | "GameFontDisableTiny"
-    | "GameFontDisableTiny2"
-    | "GameFontGreen"
-    | "GameFontGreenLarge"
-    | "GameFontGreenSmall"
-    | "GameFontHighlight"
-    | "GameFontHighlightCenter"
-    | "GameFontHighlightExtraSmall"
-    | "GameFontHighlightExtraSmallLeft"
-    | "GameFontHighlightExtraSmallLeftTop"
-    | "GameFontHighlightHuge"
-    | "GameFontHighlightHuge2"
-    | "GameFontHighlightLarge"
-    | "GameFontHighlightLarge2"
-    | "GameFontHighlightLeft"
-    | "GameFontHighlightMed2"
-    | "GameFontHighlightMedium"
-    | "GameFontHighlightOutline"
-    | "GameFontHighlightOutline22"
-    | "GameFontHighlightRight"
-    | "GameFontHighlightShadowHuge2"
-    | "GameFontHighlightShadowOutline22"
-    | "GameFontHighlightSmall"
-    | "GameFontHighlightSmall2"
-    | "GameFontHighlightSmallLeft"
-    | "GameFontHighlightSmallLeftTop"
-    | "GameFontHighlightSmallOutline"
-    | "GameFontHighlightSmallRight"
-    | "GameFontNormal"
-    | "GameFontNormal_NoShadow"
-    | "GameFontNormalCenter"
-    | "GameFontNormalGraySmall"
-    | "GameFontNormalHuge"
-    | "GameFontNormalHuge2"
-    | "GameFontNormalHuge3"
-    | "GameFontNormalHuge3Outline"
-    | "GameFontNormalHuge4"
-    | "GameFontNormalHuge4Outline"
-    | "GameFontNormalHugeBlack"
-    | "GameFontNormalHugeOutline"
-    | "GameFontNormalLarge"
-    | "GameFontNormalLarge2"
-    | "GameFontNormalLargeLeft"
-    | "GameFontNormalLargeLeftTop"
-    | "GameFontNormalLargeOutline"
-    | "GameFontNormalLeft"
-    | "GameFontNormalLeftBottom"
-    | "GameFontNormalLeftGreen"
-    | "GameFontNormalLeftGrey"
-    | "GameFontNormalLeftLightGreen"
-    | "GameFontNormalLeftOrange"
-    | "GameFontNormalLeftRed"
-    | "GameFontNormalLeftYellow"
-    | "GameFontNormalMed1"
-    | "GameFontNormalMed2"
-    | "GameFontNormalMed2Outline"
-    | "GameFontNormalMed3"
-    | "GameFontNormalMed3Outline"
-    | "GameFontNormalOutline"
-    | "GameFontNormalOutline22"
-    | "GameFontNormalRight"
-    | "GameFontNormalShadowHuge2"
-    | "GameFontNormalShadowOutline22"
-    | "GameFontNormalSmall"
-    | "GameFontNormalSmall2"
-    | "GameFontNormalSmallBattleNetBlueLeft"
-    | "GameFontNormalSmallLeft"
-    | "GameFontNormalTiny"
-    | "GameFontNormalTiny2"
-    | "GameFontNormalWTF2"
-    | "GameFontNormalWTF2Outline"
-    | "GameFontRed"
-    | "GameFontRedLarge"
-    | "GameFontRedSmall"
-    | "GameFontWhite"
-    | "GameFontWhiteSmall"
-    | "GameFontWhiteTiny"
-    | "GameFontWhiteTiny2"
-    | "GameNormalNumberFont"
-    | "GameTooltipHeader"
-    | "GameTooltipHeaderText"
-    | "GameTooltipText"
-    | "GameTooltipTextSmall"
-    | "IMEHighlight"
-    | "IMENormal"
-    | "InvoiceFont_Med"
-    | "InvoiceFont_Small"
-    | "InvoiceTextFontNormal"
-    | "InvoiceTextFontSmall"
-    | "ItemTextFontNormal"
-    | "MailFont_Large"
-    | "MailTextFontNormal"
-    | "MissionCombatTextFontOutline"
-    | "MovieSubtitleFont"
-    | "NewSubSpellFont"
-    | "Number11Font"
-    | "Number11FontWhite"
-    | "Number12Font"
-    | "Number12Font_o1"
-    | "Number13Font"
-    | "Number13FontGray"
-    | "Number13FontRed"
-    | "Number13FontWhite"
-    | "Number13FontYellow"
-    | "Number14FontGray"
-    | "Number14FontGreen"
-    | "Number14FontRed"
-    | "Number14FontWhite"
-    | "Number15Font"
-    | "Number15FontWhite"
-    | "Number16Font"
-    | "Number18Font"
-    | "Number18FontWhite"
-    | "NumberFont_GameNormal"
-    | "NumberFont_Normal_Med"
-    | "NumberFont_Outline_Huge"
-    | "NumberFont_Outline_Large"
-    | "NumberFont_Outline_Med"
-    | "NumberFont_OutlineThick_Mono_Small"
-    | "NumberFont_Shadow_Large"
-    | "NumberFont_Shadow_Med"
-    | "NumberFont_Shadow_Small"
-    | "NumberFont_Shadow_Tiny"
-    | "NumberFont_Small"
-    | "NumberFontNormal"
-    | "NumberFontNormalGray"
-    | "NumberFontNormalHuge"
-    | "NumberFontNormalLarge"
-    | "NumberFontNormalLargeRight"
-    | "NumberFontNormalLargeRightGray"
-    | "NumberFontNormalLargeRightRed"
-    | "NumberFontNormalLargeRightYellow"
-    | "NumberFontNormalLargeYellow"
-    | "NumberFontNormalRight"
-    | "NumberFontNormalRightGray"
-    | "NumberFontNormalRightGreen"
-    | "NumberFontNormalRightRed"
-    | "NumberFontNormalRightYellow"
-    | "NumberFontNormalSmall"
-    | "NumberFontNormalSmallGray"
-    | "NumberFontNormalYellow"
-    | "NumberFontSmallBattleNetBlueLeft"
-    | "NumberFontSmallWhiteLeft"
-    | "NumberFontSmallYellowLeft"
-    | "ObjectiveFont"
-    | "OptionsFontHighlight"
-    | "OptionsFontHighlightSmall"
-    | "OptionsFontLarge"
-    | "OptionsFontLeft"
-    | "OptionsFontSmall"
-    | "OptionsFontSmallLeft"
-    | "PriceFont"
-    | "PriceFontGray"
-    | "PriceFontGreen"
-    | "PriceFontRed"
-    | "PriceFontWhite"
-    | "PriceFontYellow"
-    | "PVPInfoTextFont"
-    | "QuestDifficulty_Difficult"
-    | "QuestDifficulty_Header"
-    | "QuestDifficulty_Impossible"
-    | "QuestDifficulty_Standard"
-    | "QuestDifficulty_Trivial"
-    | "QuestDifficulty_VeryDifficult"
-    | "QuestFont"
-    | "QuestFont_30"
-    | "QuestFont_39"
-    | "QuestFont_Enormous"
-    | "QuestFont_Huge"
-    | "QuestFont_Large"
-    | "QuestFont_Outline_Huge"
-    | "QuestFont_Shadow_Enormous"
-    | "QuestFont_Shadow_Huge"
-    | "QuestFont_Shadow_Small"
-    | "QuestFont_Shadow_Super_Huge"
-    | "QuestFont_Super_Huge"
-    | "QuestFont_Super_Huge_Outline"
-    | "QuestFontHighlightHuge"
-    | "QuestFontLeft"
-    | "QuestFontNormalHuge"
-    | "QuestFontNormalLarge"
-    | "QuestFontNormalSmall"
-    | "QuestMapRewardsFont"
-    | "QuestTitleFont"
-    | "QuestTitleFontBlackShadow"
-    | "ReputationDetailFont"
-    | "SpellFont_Small"
-    | "SplashHeaderFont"
-    | "SubSpellFont"
-    | "SubZoneTextFont"
-    | "System15Font"
-    | "System_IME"
-    | "SystemFont22_Outline"
-    | "SystemFont22_Shadow_Outline"
-    | "SystemFont_Huge1"
-    | "SystemFont_Huge1_Outline"
-    | "SystemFont_Huge2"
-    | "SystemFont_Huge4"
-    | "SystemFont_InverseShadow_Small"
-    | "SystemFont_Large"
-    | "SystemFont_LargeNamePlate"
-    | "SystemFont_LargeNamePlateFixed"
-    | "SystemFont_Med1"
-    | "SystemFont_Med2"
-    | "SystemFont_Med3"
-    | "SystemFont_NamePlate"
-    | "SystemFont_NamePlateCastBar"
-    | "SystemFont_NamePlateFixed"
-    | "SystemFont_Outline"
-    | "SystemFont_Outline_Small"
-    | "SystemFont_Outline_WTF2"
-    | "SystemFont_OutlineThick_Huge2"
-    | "SystemFont_OutlineThick_Huge4"
-    | "SystemFont_OutlineThick_WTF"
-    | "SystemFont_Shadow_Huge1"
-    | "SystemFont_Shadow_Huge2"
-    | "SystemFont_Shadow_Huge2_Outline"
-    | "SystemFont_Shadow_Huge3"
-    | "SystemFont_Shadow_Huge4"
-    | "SystemFont_Shadow_Huge4_Outline"
-    | "SystemFont_Shadow_Large"
-    | "SystemFont_Shadow_Large2"
-    | "SystemFont_Shadow_Large_Outline"
-    | "SystemFont_Shadow_Med1"
-    | "SystemFont_Shadow_Med1_Outline"
-    | "SystemFont_Shadow_Med2"
-    | "SystemFont_Shadow_Med2_Outline"
-    | "SystemFont_Shadow_Med3"
-    | "SystemFont_Shadow_Med3_Outline"
-    | "SystemFont_Shadow_Outline_Huge3"
-    | "SystemFont_Shadow_Small"
-    | "SystemFont_Shadow_Small2"
-    | "SystemFont_Small"
-    | "SystemFont_Small2"
-    | "SystemFont_Tiny"
-    | "SystemFont_Tiny2"
-    | "SystemFont_World"
-    | "SystemFont_World_ThickOutline"
-    | "SystemFont_WTF2"
-    | "TextStatusBarText"
-    | "TextStatusBarTextLarge"
-    | "Tooltip_Med"
-    | "Tooltip_Small"
-    | "VehicleMenuBarStatusBarText"
-    | "WhiteNormalNumberFont"
-    | "WorldMapTextFont"
-    | "ZoneTextFont"
-```
+@_param_ `font` — The rendering font. Defaults to regular or header font, depending on the cell's designation. [Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
 
 ## SetJustifyH
 
@@ -486,6 +176,8 @@ horizontalJustification:
   -> cell: LibQTip-2.0.Cell
 ```
 
+Assigns a script to the Cell.
+
 @_param_ `scriptType` — The ScriptType to assign to the Cell.
 
 @_param_ `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
@@ -498,7 +190,6 @@ scriptType:
     | "OnLeave"
     | "OnMouseDown"
     | "OnMouseUp"
-    | "OnMouseWheel"
     | "OnReceiveDrag"
 ```
 
@@ -509,7 +200,7 @@ scriptType:
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `text` — The text to display in the cell.
+@_param_ `text` — The text to display in the Cell.
 
 ## SetTextColor
 
