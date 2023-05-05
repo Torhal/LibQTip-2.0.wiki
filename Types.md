@@ -315,7 +315,7 @@ Pixel padding on the right side of the Cell's value. Defaults to 0.
 
 Sets the number of Columns the Cell will span. Defaults to 1.
 
-@_param_ `size` — The number of Columns the Cell will span.
+@_param_ `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value.
 
 ## SetColor
 
