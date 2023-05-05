@@ -230,9 +230,14 @@ The justification of existing Columns is reset to any passed values, or to "LEFT
 
 @_param_ `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
+***
+
 Example Tooltip with 5 columns justified as left, center, left, left, left:
 
+```lua
 tooltip:SetColumnLayout(5, "LEFT", "CENTER")
+```
+***
 
 ```lua
 ...(param):
