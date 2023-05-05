@@ -17,17 +17,19 @@ If additional arguments are passed, they are passed to :SetColumnLayout for the 
 
 @_param_ `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
+***
+Example tooltip with 5 columns justified as left, center, left, left, left:
+
+``` lua
+local tooltip = LibStub('LibQTip-2.0'):Acquire('MyFooBarTooltip', 5, "LEFT", "CENTER")
+```
+***
+
 ```lua
 ...(param):
     | "LEFT"
     | "RIGHT"
     | "CENTER"
-```
-
-Example tooltip with 5 columns justified as left, center, left, left, left:
-
-``` lua
-local tooltip = LibStub('LibQTip-2.0'):Acquire('MyFooBarTooltip', 5, "LEFT", "CENTER")
 ```
 
 ## CreateCellProvider
