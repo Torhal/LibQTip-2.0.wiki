@@ -209,7 +209,7 @@ This method can only be used before Lines have been added.
   -> LibQTip-2.0.Tooltip
 ```
 
-Sets the vertical margin size of all cells within the Tooltip.
+Sets the vertical margin size of all Cells within the Tooltip.
 
 This method can only be used before Lines have been added.
 
