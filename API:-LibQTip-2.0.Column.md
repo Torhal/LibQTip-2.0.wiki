@@ -3,13 +3,11 @@
 ## GetCell
 
 ```lua
-(method) LibQTip-2.0.Column:GetCell(lineIndex: integer, colSpan?: integer, cellProvider?: LibQTip-2.0.CellProvider)
+(method) LibQTip-2.0.Column:GetCell(lineIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
   -> LibQTip-2.0.Cell
 ```
 
 @_param_ `lineIndex` — Line index of the Cell.
-
-@_param_ `colSpan` — The number of columns the Cell will span. Defaults to 1.
 
 @_param_ `cellProvider` — CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider.
 
@@ -49,7 +47,6 @@ scriptType:
     | "OnLeave"
     | "OnMouseDown"
     | "OnMouseUp"
-    | "OnMouseWheel"
     | "OnReceiveDrag"
 ```
 
