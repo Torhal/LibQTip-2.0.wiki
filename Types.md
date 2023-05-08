@@ -7,19 +7,24 @@
   -> LibQTip-2.0.Tooltip
 ```
 
-Create or retrieve the Tooltip with the given key.
+ Create or retrieve the Tooltip with the given key.
 
-If additional arguments are passed, they are passed to :SetColumnLayout for the acquired Tooltip.
+ If additional arguments are passed, they are passed to :SetColumnLayout for the acquired Tooltip.
 
-@_param_ `key` — The Tooltip key. Any value that can be used as a table key is accepted though you should try to provide unique keys to avoid conflicts.<br>Numbers and booleans should be avoided and strings should be carefully chosen to avoid namespace clashes - no "MyTooltip" - you have been warned!
+@*param* `key` — The Tooltip key. Any value that can be used as a table key is accepted though you should try to provide unique keys to avoid conflicts.<br>Numbers and booleans should be avoided and strings should be carefully chosen to avoid namespace clashes - no "MyTooltip" - you have been warned!
 
-@_param_ `numColumns` — Minimum number of columns
+@*param* `numColumns` — Minimum number of columns
 
-@_param_ `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
+@*param* `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
-Example Tooltip with 5 columns justified as left, center, left, left, left:
+ ***
+ Example Tooltip with 5 columns justified as left, center, left, left, left:
 
-local tooltip = LibStub('LibQTip-2.0'):Acquire('MyFooBarTooltip', 5, "LEFT", "CENTER")
+ ``` lua
+ local tooltip = LibStub('LibQTip-2.0'):Acquire('MyFooBarTooltip', 5, "LEFT", "CENTER")
+ ```
+
+ ***
 
 ```lua
 ...(param):
@@ -61,17 +66,17 @@ LibQTip-2.0.CellProvider
   3. baseCellPrototype: LibQTip-2.0.Cell
 ```
 
-Convenience method to create a new cell provider.
+ Convenience method to create a new cell provider.
 
-Although one can use anything that matches the CellProvider and Cell interfaces, this method provides an easy way to create new providers.
+ Although one can use anything that matches the CellProvider and Cell interfaces, this method provides an easy way to create new providers.
 
-@_param_ `templateCellProvider` — An existing provider used as a template for the new provider.
+@*param* `templateCellProvider` — An existing provider used as a template for the new provider.
 
-@_return_ `newCellProvider` — The new CellProvider.
+@*return* `newCellProvider` — The new CellProvider.
 
-@_return_ `newCellPrototype` — The prototype of the new cell. It must be extended with the mandatory :Initialize() and :Setup() methods.
+@*return* `newCellPrototype` — The prototype of the new cell. It must be extended with the mandatory :Initialize() and :Setup() methods.
 
-@_return_ `baseCellPrototype` — The prototype of baseProvider cells. It may be used to call base cell methods.
+@*return* `baseCellPrototype` — The prototype of baseProvider cells. It may be used to call base cell methods.
 
 ## DefaultCellPrototype
 
@@ -98,9 +103,9 @@ table<"__index", Frame>
   -> boolean
 ```
 
-Check if a Tooltip has been acquired with the specified key.
+ Check if a Tooltip has been acquired with the specified key.
 
-@_param_ `key` — - The tooltip key.
+@*param* `key` — - The tooltip key.
 
 ## IterateTooltips
 
@@ -110,7 +115,7 @@ Check if a Tooltip has been acquired with the specified key.
   2. table<string, LibQTip-2.0.Tooltip|nil>
 ```
 
-Return an iterator on the acquired Tooltips.
+ Return an iterator on the acquired Tooltips.
 
 ## Release
 
@@ -118,9 +123,9 @@ Return an iterator on the acquired Tooltips.
 (method) LibQTip-2.0:Release(tooltip: LibQTip-2.0.Tooltip)
 ```
 
-Return an acquired Tooltip to the heap. The Tooltip is cleared and hidden.
+ Return an acquired Tooltip to the heap. The Tooltip is cleared and hidden.
 
-@_param_ `tooltip` — The Tooltip to release. Any invalid values are silently ignored.
+@*param* `tooltip` — The Tooltip to release. Any invalid values are silently ignored.
 
 ## ScriptManager
 
@@ -183,15 +188,15 @@ FontString
 
 ```lua
 (method) LibQTip-2.0.Cell:GetPosition()
-  -> lineIndex: number
+  -> rowIndex: number
   2. columnIndex: number
 ```
 
-Returns the Cell's position within the containing Tooltip.
+ Returns the Cell's position within the containing Tooltip.
 
-@_return_ `lineIndex` — The Line index of Cell.
+@*return* `rowIndex` — The Row index of Cell.
 
-@_return_ `columnIndex` — The Column index of Cell.
+@*return* `columnIndex` — The Column index of Cell.
 
 ## GetSize
 
@@ -201,11 +206,11 @@ Returns the Cell's position within the containing Tooltip.
   2. height: number
 ```
 
-Returns the size of the Cell.
+ Returns the size of the Cell.
 
-@_return_ `width` — The width of the Cell.
+@*return* `width` — The width of the Cell.
 
-@_return_ `height` — The height of the Cell.
+@*return* `height` — The height of the Cell.
 
 ## GetText
 
@@ -214,7 +219,7 @@ Returns the size of the Cell.
   -> string
 ```
 
-Returns the text of the Cell.
+ Returns the text of the Cell.
 
 ## GetTextColor
 
@@ -226,15 +231,15 @@ Returns the text of the Cell.
   4. a: number
 ```
 
-Returns the text color of the Cell.
+ Returns the text color of the Cell.
 
-@_return_ `r` — Red color value of the Cell's text.
+@*return* `r` — Red color value of the Cell's text.
 
-@_return_ `g` — Green color value of the Cell's text.
+@*return* `g` — Green color value of the Cell's text.
 
-@_return_ `b` — Blue color value of the Cell's text.
+@*return* `b` — Blue color value of the Cell's text.
 
-@_return_ `a` — Alpha level of the Cell's text.
+@*return* `a` — Alpha level of the Cell's text.
 
 ## HorizontalJustification
 
@@ -252,16 +257,10 @@ integer
 
 Pixel padding on the left side of the Cell's value. Defaults to 0.
 
-## LineIndex
-
-```lua
-integer
-```
-
 ## MaxWidth
 
 ```lua
-integer
+integer?
 ```
 
 The maximum width (in pixels) of the Cell. If the Cell's value is textual and exceeds this width, it will wrap to a new line. Must not be less than the value of MinWidth.
@@ -269,7 +268,7 @@ The maximum width (in pixels) of the Cell. If the Cell's value is textual and ex
 ## MinWidth
 
 ```lua
-integer
+integer?
 ```
 
 The minimum width (in pixels) of the Cell. Must not exceed the value of MaxWidth.
@@ -280,7 +279,7 @@ The minimum width (in pixels) of the Cell. Must not exceed the value of MaxWidth
 (method) LibQTip-2.0.Cell:OnContentChanged()
 ```
 
-Invoked when the Cell's content changes.
+ Invoked when the Cell's content changes.
 
 ## OnCreation
 
@@ -288,7 +287,7 @@ Invoked when the Cell's content changes.
 (method) LibQTip-2.0.Cell:OnCreation()
 ```
 
-This method is called on newly created Cells for initialization.
+ This method is called on newly created Cells for initialization.
 
 ## OnRelease
 
@@ -296,7 +295,7 @@ This method is called on newly created Cells for initialization.
 (method) LibQTip-2.0.Cell:OnRelease()
 ```
 
-Invoked when the Cell is released back to its CellProvider.
+ Invoked when the Cell is released back to its CellProvider.
 
 ## RightPadding
 
@@ -306,6 +305,12 @@ integer
 
 Pixel padding on the right side of the Cell's value. Defaults to 0.
 
+## RowIndex
+
+```lua
+integer
+```
+
 ## SetColSpan
 
 ```lua
@@ -313,9 +318,9 @@ Pixel padding on the right side of the Cell's value. Defaults to 0.
   -> cell: LibQTip-2.0.Cell
 ```
 
-Sets the number of Columns the Cell will span. Defaults to 1.
+ Sets the number of Columns the Cell will span. Defaults to 1.
 
-@_param_ `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value.
+@*param* `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value.
 
 ## SetColor
 
@@ -324,15 +329,15 @@ Sets the number of Columns the Cell will span. Defaults to 1.
   -> cell: LibQTip-2.0.Cell
 ```
 
-Sets the background color for the Cell.
+ Sets the background color for the Cell.
 
-@_param_ `r` — Red color value of the Cell. Defaults to the Tooltip's current red value.
+@*param* `r` — Red color value of the Cell. Defaults to the Tooltip's current red value.
 
-@_param_ `g` — Green color value of the Cell. Defaults to the Tooltip's current green value.
+@*param* `g` — Green color value of the Cell. Defaults to the Tooltip's current green value.
 
-@_param_ `b` — Blue color value of the Cell. Defaults to the Tooltip's current blue value.
+@*param* `b` — Blue color value of the Cell. Defaults to the Tooltip's current blue value.
 
-@_param_ `a` — Alpha level of the Cell. Defaults to 1.
+@*param* `a` — Alpha level of the Cell. Defaults to 1.
 
 ## SetFont
 
@@ -341,7 +346,7 @@ Sets the background color for the Cell.
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `font` — The rendering font. Defaults to regular or header font, depending on the cell's designation.
+@*param* `font` — The rendering Font. Defaults to the Tooltip's DefaultFont or DefaultHeadingFont, depending on the Cell's designation.
 
 ```lua
 -- [Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
@@ -709,7 +714,7 @@ font:
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `horizontalJustification` — Cell-specific justification to use.
+@*param* `horizontalJustification` — Cell-specific justification to use.
 
 ```lua
 horizontalJustification:
@@ -753,13 +758,13 @@ horizontalJustification:
   -> cell: LibQTip-2.0.Cell
 ```
 
-Assigns a script to the Cell.
+ Assigns a script to the Cell.
 
-@_param_ `scriptType` — The ScriptType to assign to the Cell.
+@*param* `scriptType` — The ScriptType to assign to the Cell.
 
-@_param_ `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
+@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
 
-@_param_ `arg` — Data to be passed to the script function.
+@*param* `arg` — Data to be passed to the script function.
 
 ```lua
 scriptType:
@@ -777,7 +782,7 @@ scriptType:
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `text` — The text to display in the Cell.
+@*param* `text` — The text to display in the Cell.
 
 ## SetTextColor
 
@@ -786,15 +791,15 @@ scriptType:
   -> cell: LibQTip-2.0.Cell
 ```
 
-Sets the text color for the Cell.
+ Sets the text color for the Cell.
 
-@_param_ `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
+@*param* `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
 
-@_param_ `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
+@*param* `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
 
-@_param_ `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
+@*param* `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
 
-@_param_ `a` — Alpha level of the Cell's text. Defaults to 1.
+@*param* `a` — Alpha level of the Cell's text. Defaults to 1.
 
 ## Tooltip
 
@@ -813,11 +818,11 @@ LibQTip-2.0.Tooltip
   -> cell: LibQTip-2.0.Cell
 ```
 
-Acquire a new cell to be displayed in the Tooltip.
+ Acquire a new cell to be displayed in the Tooltip.
 
-LibQTip manages parent, framelevel, anchors, visibility and size of the Cell.
+ LibQTip manages parent, framelevel, anchors, visibility and size of the Cell.
 
-@_return_ `cell` — The acquired cell.
+@*return* `cell` — The acquired cell.
 
 ## CellHeap
 
@@ -851,11 +856,11 @@ table<LibQTip-2.0.Cell, true|nil>
   2. cellMetatable: LibQTip-2.0.Cell
 ```
 
-Return the prototype and metatable used to create new Cells.
+ Return the prototype and metatable used to create new Cells.
 
-@_return_ `cellPrototype` — The prototype on which Cells are based.
+@*return* `cellPrototype` — The prototype on which Cells are based.
 
-@_return_ `cellMetatable` — The metatable used to create a new Cell.
+@*return* `cellMetatable` — The metatable used to create a new Cell.
 
 ## IterateCells
 
@@ -865,7 +870,7 @@ Return the prototype and metatable used to create new Cells.
   2. table<LibQTip-2.0.Cell, true|nil>
 ```
 
-Return an iterator on currently acquired Cells.
+ Return an iterator on currently acquired Cells.
 
 ## ReleaseCell
 
@@ -873,9 +878,9 @@ Return an iterator on currently acquired Cells.
 (method) LibQTip-2.0.CellProvider:ReleaseCell(cell: LibQTip-2.0.Cell)
 ```
 
-Release a Cell that LibQTip is no longer using. The Cell has already been hidden, unanchored and orphaned by LibQTip.
+ Release a Cell that LibQTip is no longer using. The Cell has already been hidden, unanchored and orphaned by LibQTip.
 
-@_param_ `cell` — The Cell to release.
+@*param* `cell` — The Cell to release.
 
 ---
 
@@ -887,18 +892,18 @@ Release a Cell that LibQTip is no longer using. The Cell has already been hidden
 LibQTip-2.0.Cell[]
 ```
 
-Cells indexed by Line.
+Cells indexed by Row.
 
 ## GetCell
 
 ```lua
-(method) LibQTip-2.0.Column:GetCell(lineIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
+(method) LibQTip-2.0.Column:GetCell(rowIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
   -> LibQTip-2.0.Cell
 ```
 
-@_param_ `lineIndex` — Line index of the Cell.
+@*param* `rowIndex` — Row index of the Cell.
 
-@_param_ `cellProvider` — CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider.
+@*param* `cellProvider` — CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider.
 
 ## HorizontalJustification
 
@@ -921,15 +926,15 @@ The Column's index on its Tooltip
   -> column: LibQTip-2.0.Column
 ```
 
-Sets the background color for the Column.
+ Sets the background color for the Column.
 
-@_param_ `r` — Red color value of the Column. Defaults to the Tooltip's current red value.
+@*param* `r` — Red color value of the Column. Defaults to the Tooltip's current red value.
 
-@_param_ `g` — Green color value of the Column. Defaults to the Tooltip's current green value.
+@*param* `g` — Green color value of the Column. Defaults to the Tooltip's current green value.
 
-@_param_ `b` — Blue color value of the Column. Defaults to the Tooltip's current blue value.
+@*param* `b` — Blue color value of the Column. Defaults to the Tooltip's current blue value.
 
-@_param_ `a` — Alpha level of the Column. Defaults to 1.
+@*param* `a` — Alpha level of the Column. Defaults to 1.
 
 ## SetScript
 
@@ -938,11 +943,11 @@ Sets the background color for the Column.
   -> column: LibQTip-2.0.Column
 ```
 
-@_param_ `scriptType` — The ScriptType to assign to the Column.
+@*param* `scriptType` — The ScriptType to assign to the Column.
 
-@_param_ `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
+@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
 
-@_param_ `arg` — Data to be passed to the script function.
+@*param* `arg` — Data to be passed to the script function.
 
 ```lua
 scriptType:
@@ -960,15 +965,15 @@ scriptType:
   -> column: LibQTip-2.0.Column
 ```
 
-Sets the text color for every Cell in the Column.
+ Sets the text color for every Cell in the Column.
 
-@_param_ `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
+@*param* `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
 
-@_param_ `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
+@*param* `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
 
-@_param_ `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
+@*param* `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
 
-@_param_ `a` — Alpha level of the Cell's text. Defaults to 1.
+@*param* `a` — Alpha level of the Cell's text. Defaults to 1.
 
 ## Tooltip
 
@@ -984,7 +989,15 @@ number
 
 ---
 
-# LibQTip-2.0.Line
+# LibQTip-2.0.ReleaseHandler
+
+```lua
+fun(frame: Frame, delay: number)
+```
+
+---
+
+# LibQTip-2.0.Row
 
 ## Cells
 
@@ -1005,13 +1018,13 @@ A value of true means the Column index is part of a ColSpan.
 ## GetCell
 
 ```lua
-(method) LibQTip-2.0.Line:GetCell(columnIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
+(method) LibQTip-2.0.Row:GetCell(columnIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
   -> LibQTip-2.0.Cell
 ```
 
-@_param_ `columnIndex` — Column index of the Cell.
+@*param* `columnIndex` — Column index of the Cell.
 
-@_param_ `cellProvider` — The CellProvider to use. Defaults to the Cell's Tooltip's default CellProvider.
+@*param* `cellProvider` — The CellProvider to use. Defaults to the Cell's Tooltip's default CellProvider.
 
 ## Height
 
@@ -1027,47 +1040,47 @@ Height, in pixels.
 integer
 ```
 
-The Line's index on its Tooltip
+The Row's index on its Tooltip
 
-## IsHeader
+## IsHeading
 
 ```lua
 true
 ```
 
-Determines whether the Tooltip's normal or header Font should be used for Cells in this Line.
+Determines whether the Tooltip's DefaultFont or DefaultHeadingFont should be used for Cells in this Row.
 
 ## SetColor
 
 ```lua
-(method) LibQTip-2.0.Line:SetColor(r?: number, g?: number, b?: number, a?: number)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.Row:SetColor(r?: number, g?: number, b?: number, a?: number)
+  -> LibQTip-2.0.Row
 ```
 
-Sets the background color for the Line.
+ Sets the background color for the Row.
 
-@_param_ `r` — Red color value of the Line. Defaults to the Tooltip's current red value.
+@*param* `r` — Red color value of the Row. Defaults to the Tooltip's current red value.
 
-@_param_ `g` — Green color value of the Line. Defaults to the Tooltip's current green value.
+@*param* `g` — Green color value of the Row. Defaults to the Tooltip's current green value.
 
-@_param_ `b` — Blue color value of the Line. Defaults to the Tooltip's current blue value.
+@*param* `b` — Blue color value of the Row. Defaults to the Tooltip's current blue value.
 
-@_param_ `a` — Alpha level of the Line. Defaults to 1.
+@*param* `a` — Alpha level of the Row. Defaults to 1.
 
 ## SetScript
 
 ```lua
-(method) LibQTip-2.0.Line:SetScript(scriptType: LibQTip-2.0.ScriptType, handler: fun(frame: Frame, ...any), arg?: string)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.Row:SetScript(scriptType: LibQTip-2.0.ScriptType, handler: fun(frame: Frame, ...any), arg?: string)
+  -> LibQTip-2.0.Row
 ```
 
-Assigns a script to the Line.
+ Assigns a script to the Row.
 
-@_param_ `scriptType` — The column ScriptType.
+@*param* `scriptType` — The column ScriptType.
 
-@_param_ `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
+@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
 
-@_param_ `arg` — Data to be passed to the script handler.
+@*param* `arg` — Data to be passed to the script handler.
 
 ```lua
 scriptType:
@@ -1081,32 +1094,24 @@ scriptType:
 ## SetTextColor
 
 ```lua
-(method) LibQTip-2.0.Line:SetTextColor(r?: number, g?: number, b?: number, a?: number)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.Row:SetTextColor(r?: number, g?: number, b?: number, a?: number)
+  -> LibQTip-2.0.Row
 ```
 
-Sets the text color for every Cell in the Line.
+ Sets the text color for every Cell in the Row.
 
-@_param_ `r` — Red color value of the Line's text. Defaults to the red value of the Tooltip's default Font.
+@*param* `r` — Red color value of the Row's text. Defaults to the red value of the Tooltip's default Font.
 
-@_param_ `g` — Green color value of the Line's text. Defaults to the green value of the Tooltip's default Font.
+@*param* `g` — Green color value of the Row's text. Defaults to the green value of the Tooltip's default Font.
 
-@_param_ `b` — Blue color value of the Line's text. Defaults to the blue value of the Tooltip's default Font.
+@*param* `b` — Blue color value of the Row's text. Defaults to the blue value of the Tooltip's default Font.
 
-@_param_ `a` — Alpha level of the Line's text. Defaults to 1.
+@*param* `a` — Alpha level of the Row's text. Defaults to 1.
 
 ## Tooltip
 
 ```lua
 LibQTip-2.0.Tooltip
-```
-
----
-
-# LibQTip-2.0.ReleaseHandler
-
-```lua
-fun(frame: Frame, delay: number)
 ```
 
 ---
@@ -1144,7 +1149,7 @@ scriptType:
 (method) LibQTip-2.0.ScriptManager:ClearScripts(frame: LibQTip-2.0.ScriptFrame)
 ```
 
-Clears all scripts matching a LibQTip-2.0.ScriptType from the frame.
+ Clears all scripts matching a LibQTip-2.0.ScriptType from the frame.
 
 ## FrameScriptMetadata
 
@@ -1194,7 +1199,7 @@ scriptType:
 (method) LibQTip-2.0.ScriptManager:SetScript(frame: LibQTip-2.0.ScriptFrame, scriptType: LibQTip-2.0.ScriptType, handler?: fun(arg: any, ...any), ...unknown)
 ```
 
-@_param_ `...` — Data to be passed to the script function.
+@*param* `...` — Data to be passed to the script function.
 
 ```lua
 scriptType:
@@ -1305,9 +1310,9 @@ LibQTip-2.0.Tooltip
   -> LibQTip-2.0.Column
 ```
 
-Add a new Column to the right of the Tooltip.
+ Add a new Column to the right of the Tooltip.
 
-@_param_ `horizontalJustification` — The horizontal justification of Cells in this Column ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
+@*param* `horizontalJustification` — The horizontal justification of Cells in this Column ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
 ```lua
 horizontalJustification:
@@ -1316,54 +1321,54 @@ horizontalJustification:
     | "CENTER"
 ```
 
-## AddHeader
+## AddHeadingRow
 
 ```lua
-(method) LibQTip-2.0.Tooltip:AddHeader(...string)
-  -> line: LibQTip-2.0.Line
+(method) LibQTip-2.0.Tooltip:AddHeadingRow(...string)
+  -> row: LibQTip-2.0.Row
 ```
 
-Add a new header Line at the bottom of the Tooltip.
+ Add a new heading Row at the bottom of the Tooltip.
 
-Provided values are displayed on the Line using the header Font. Nil values are ignored.
+ Provided values are displayed on the Row using the DefaultHeadingFont. Nil values are ignored.
 
-If the number of values is greater than the number of Columns, an error is raised.
+ If the number of values is greater than the number of Columns, an error is raised.
 
-@_param_ `...` — Value to be displayed in each Column of the Line.
+@*param* `...` — Value to be displayed in each Column of the Row.
 
-## AddLine
+## AddRow
 
 ```lua
-(method) LibQTip-2.0.Tooltip:AddLine(...string)
-  -> line: LibQTip-2.0.Line
+(method) LibQTip-2.0.Tooltip:AddRow(...string)
+  -> row: LibQTip-2.0.Row
 ```
 
-Add a new Line at the bottom of the Tooltip.
+ Add a new Row at the bottom of the Tooltip.
 
-Provided values are displayed on the Line with the regular Font. Nil values are ignored.
+ Provided values are displayed on the Row with the regular Font. Nil values are ignored.
 
-If the number of values is greater than the number of Columns, an error is raised.
+ If the number of values is greater than the number of Columns, an error is raised.
 
-@_param_ `...` — Value to be displayed in each Column of the Line.
+@*param* `...` — Value to be displayed in each Column of the Row.
 
 ## AddSeparator
 
 ```lua
 (method) LibQTip-2.0.Tooltip:AddSeparator(height?: number, r?: number, g?: number, b?: number, a?: number)
-  -> line: LibQTip-2.0.Line
+  -> row: LibQTip-2.0.Row
 ```
 
-Adds a graphical separator Line at the bottom of the Tooltip.
+ Adds a graphical separator Row at the bottom of the Tooltip.
 
-@_param_ `height` — Height, in pixels, of the separator. Defaults to 1.
+@*param* `height` — Height, in pixels, of the separator. Defaults to 1.
 
-@_param_ `r` — Red color value of the separator. Defaults to NORMAL_FONT_COLOR.r
+@*param* `r` — Red color value of the separator. Defaults to NORMAL_FONT_COLOR.r
 
-@_param_ `g` — Green color value of the separator. Defaults to NORMAL_FONT_COLOR.g
+@*param* `g` — Green color value of the separator. Defaults to NORMAL_FONT_COLOR.g
 
-@_param_ `b` — Blue color value of the separator. Defaults to NORMAL_FONT_COLOR.b
+@*param* `b` — Blue color value of the separator. Defaults to NORMAL_FONT_COLOR.b
 
-@_param_ `a` — Alpha level of the separator. Defaults to 1.
+@*param* `a` — Alpha level of the separator. Defaults to 1.
 
 ## AutoHideTimerFrame
 
@@ -1384,7 +1389,7 @@ LibQTip-2.0.CellProvider
   -> LibQTip-2.0.Tooltip
 ```
 
-Reset the contents of the Tootip. The Column layout is preserved but all Lines are removed.
+ Reset the contents of the Tootip. The Column layout is preserved but all Rows are removed.
 
 ## ColSpanWidths
 
@@ -1398,6 +1403,22 @@ table<string, number|nil>
 (LibQTip-2.0.Column|nil)[]
 ```
 
+## DefaultFont
+
+```lua
+Font
+```
+
+[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
+
+## DefaultHeadingFont
+
+```lua
+Font
+```
+
+[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
+
 ## GetColumn
 
 ```lua
@@ -1405,7 +1426,7 @@ table<string, number|nil>
   -> LibQTip-2.0.Column
 ```
 
-Returns the Column at the given index.
+ Returns the Column at the given index.
 
 ## GetColumnCount
 
@@ -1414,7 +1435,7 @@ Returns the Column at the given index.
   -> columnCount: number
 ```
 
-Returns the total number of Columns on the Tooltip.
+ Returns the total number of Columns on the Tooltip.
 
 ## GetDefaultCellProvider
 
@@ -1423,7 +1444,7 @@ Returns the total number of Columns on the Tooltip.
   -> LibQTip-2.0.CellProvider
 ```
 
-Returns the CellProvider used for Cell functionality.
+ Returns the CellProvider used for Cell functionality.
 
 ## GetDefaultFont
 
@@ -1432,42 +1453,34 @@ Returns the CellProvider used for Cell functionality.
   -> Font
 ```
 
-Return the Font used for regular lines.
+ Return the Font used for regular Rows.
 
-## GetDefaultHeaderFont
+## GetDefaultHeadingFont
 
 ```lua
-(method) LibQTip-2.0.Tooltip:GetDefaultHeaderFont()
+(method) LibQTip-2.0.Tooltip:GetDefaultHeadingFont()
   -> Font
 ```
 
-Return the Font used for header lines.
+ Return the Tooltip's DefaultHeadingFont used for heading Rows.
 
-## GetLine
-
-```lua
-(method) LibQTip-2.0.Tooltip:GetLine(lineIndex: integer)
-  -> LibQTip-2.0.Line
-```
-
-Returns the Line at the given index.
-
-## GetLineCount
+## GetRow
 
 ```lua
-(method) LibQTip-2.0.Tooltip:GetLineCount()
-  -> lineCount: number
+(method) LibQTip-2.0.Tooltip:GetRow(rowIndex: integer)
+  -> LibQTip-2.0.Row
 ```
 
-Returns the total number of Lines on the Tooltip.
+ Returns the Row at the given index.
 
-## HeaderFont
+## GetRowCount
 
 ```lua
-Font
+(method) LibQTip-2.0.Tooltip:GetRowCount()
+  -> rowCount: number
 ```
 
-[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
+ Returns the total number of Rows on the Tooltip.
 
 ## Height
 
@@ -1497,7 +1510,7 @@ Texture
 (method) LibQTip-2.0.Tooltip:HookScript()
 ```
 
-Disallow the use of the HookScript method to avoid one AddOn breaking all others.
+ Disallow the use of the HookScript method to avoid one AddOn breaking all others.
 
 ## HorizontalCellMargin
 
@@ -1512,9 +1525,9 @@ number
   -> boolean
 ```
 
-Determine whether or not the Tooltip has been acquired by the specified key.
+ Determine whether or not the Tooltip has been acquired by the specified key.
 
-@_param_ `key` — The key to check.
+@*param* `key` — The key to check.
 
 ## Key
 
@@ -1522,27 +1535,19 @@ Determine whether or not the Tooltip has been acquired by the specified key.
 string
 ```
 
-## Lines
-
-```lua
-(LibQTip-2.0.Line|nil)[]
-```
-
-## RegularFont
-
-```lua
-Font
-```
-
-[Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
-
 ## Release
 
 ```lua
 (method) LibQTip-2.0.Tooltip:Release()
 ```
 
-Convenience wrapper on LibQTip to release the Tooltip.
+ Convenience wrapper on LibQTip to release the Tooltip.
+
+## Rows
+
+```lua
+(LibQTip-2.0.Row|nil)[]
+```
 
 ## Scripts
 
@@ -1579,21 +1584,21 @@ number
   -> LibQTip-2.0.Tooltip
 ```
 
-Sets the length of time in which the mouse pointer can be outside of the Tooltip, or an alternate Frame, before the Tooltip is automatically hidden and then released.
+ Sets the length of time in which the mouse pointer can be outside of the Tooltip, or an alternate Frame, before the Tooltip is automatically hidden and then released.
 
-@_param_ `delay` — Whole or fractional seconds.
+@*param* `delay` — Whole or fractional seconds.
 
-@_param_ `alternateFrame` — If specified, the Tooltip will not be automatically hidden while the mouse pointer is over it.
+@*param* `alternateFrame` — If specified, the Tooltip will not be automatically hidden while the mouse pointer is over it.
 
-@_param_ `releaseHandler` — Called when the Tooltip is released. Generally used to clean up a reference an AddOn has to the Tooltip, since another AddOn can subsequently acquire it.
+@*param* `releaseHandler` — Called when the Tooltip is released. Generally used to clean up a reference an AddOn has to the Tooltip, since another AddOn can subsequently acquire it.
 
-Usage:
+ Usage:
 
-:SetAutoHideDelay(0.25) => hides after 0.25sec outside of the tooltip
+ :SetAutoHideDelay(0.25) => hides after 0.25sec outside of the tooltip
 
-:SetAutoHideDelay(0.25, someFrame) => hides after 0.25sec outside of both the tooltip and someFrame
+ :SetAutoHideDelay(0.25, someFrame) => hides after 0.25sec outside of both the tooltip and someFrame
 
-:SetAutoHideDelay() => disable auto-hiding (default)
+ :SetAutoHideDelay() => disable auto-hiding (default)
 
 ## SetCellMarginH
 
@@ -1602,11 +1607,11 @@ Usage:
   -> LibQTip-2.0.Tooltip
 ```
 
-Sets the horizontal margin size of all Cells within the Tooltip.
+ Sets the horizontal margin size of all Cells within the Tooltip.
 
-This method can only be used before Lines have been added.
+ This method can only be used before Rows have been added.
 
-@_param_ `size` — The desired margin size. Must be a positive number or zero.
+@*param* `size` — The desired margin size. Must be a positive number or zero.
 
 ## SetCellMarginV
 
@@ -1615,11 +1620,11 @@ This method can only be used before Lines have been added.
   -> LibQTip-2.0.Tooltip
 ```
 
-Sets the vertical margin size of all cells within the Tooltip.
+ Sets the vertical margin size of all Cells within the Tooltip.
 
-This method can only be used before Lines have been added.
+ This method can only be used before Rows have been added.
 
-@_param_ `size` — The desired margin size. Must be a positive number or zero.
+@*param* `size` — The desired margin size. Must be a positive number or zero.
 
 ## SetColumnLayout
 
@@ -1628,17 +1633,22 @@ This method can only be used before Lines have been added.
   -> LibQTip-2.0.Tooltip
 ```
 
-Ensure the Tooltip has at least the passed number of Columns.
+ Ensure the Tooltip has at least the passed number of Columns.
 
-The justification of existing Columns is reset to any passed values, or to "LEFT" if none are provided.
+ The justification of existing Columns is reset to any passed values, or to "LEFT" if none are provided.
 
-@_param_ `columnCount` — Minimum number of columns
+@*param* `columnCount` — Minimum number of columns
 
-@_param_ `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
+@*param* `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
-Example Tooltip with 5 columns justified as left, center, left, left, left:
+ ***
+ Example Tooltip with 5 columns justified as left, center, left, left, left:
 
-tooltip:SetColumnLayout(5, "LEFT", "CENTER")
+ ``` lua
+ tooltip:SetColumnLayout(5, "LEFT", "CENTER")
+ ```
+
+ ***
 
 ```lua
 ...(param):
@@ -1654,9 +1664,9 @@ tooltip:SetColumnLayout(5, "LEFT", "CENTER")
   -> LibQTip-2.0.Tooltip
 ```
 
-Define the CellProvider to be used for all Cell functionality.
+ Define the CellProvider to be used for all Cell functionality.
 
-@_param_ `cellProvider` — The new default CellProvider.
+@*param* `cellProvider` — The new default CellProvider.
 
 ## SetDefaultFont
 
@@ -1665,9 +1675,9 @@ Define the CellProvider to be used for all Cell functionality.
   -> LibQTip-2.0.Tooltip
 ```
 
-Define the Font used when adding new Lines.
+ Define the Font used when adding new Rows.
 
-@_param_ `font` — The new default font.
+@*param* `font` — The new default [Font](https://wowpedia.fandom.com/wiki/UIOBJECT_Font).
 
 ```lua
 -- [Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
@@ -2028,16 +2038,16 @@ font:
     | "ZoneTextFont"
 ```
 
-## SetDefaultHeaderFont
+## SetDefaultHeadingFont
 
 ```lua
-(method) LibQTip-2.0.Tooltip:SetDefaultHeaderFont(font: Font|FontObject)
+(method) LibQTip-2.0.Tooltip:SetDefaultHeadingFont(font: Font|FontObject)
   -> LibQTip-2.0.Tooltip
 ```
 
-Define the Font used when adding new header Lines.
+ Define the Font used when adding new heading Rows.
 
-@_param_ `font` — The new default font.
+@*param* `font` — The new default heading [Font](https://wowpedia.fandom.com/wiki/UIOBJECT_Font).
 
 ```lua
 -- [Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
@@ -2405,9 +2415,9 @@ font:
   -> LibQTip-2.0.Tooltip
 ```
 
-Works identically to the default UI's texture:SetTexCoord() API, for the Tooltip's highlight Texture.
+ Works identically to the default UI's texture:SetTexCoord() API, for the Tooltip's highlight Texture.
 
-@_param_ `...` — Arguments to pass to texture:SetTexCoord()
+@*param* `...` — Arguments to pass to texture:SetTexCoord()
 
 ## SetHighlightTexture
 
@@ -2416,11 +2426,11 @@ Works identically to the default UI's texture:SetTexCoord() API, for the Tooltip
   -> LibQTip-2.0.Tooltip
 ```
 
-Sets the Texture of the highlight when mousing over a Line or Cell that has a script assigned to it.
+ Sets the Texture of the highlight when mousing over a Row or Cell that has a script assigned to it.
 
-Works identically to the default UI's texture:SetTexture() API.
+ Works identically to the default UI's texture:SetTexture() API.
 
-@_param_ `...` — Arguments to pass to texture:SetTexture()
+@*param* `...` — Arguments to pass to texture:SetTexture()
 
 ## SetScript
 
@@ -2429,7 +2439,7 @@ Works identically to the default UI's texture:SetTexture() API.
   -> LibQTip-2.0.Tooltip
 ```
 
-Assigns a script to the Tooltip.
+ Assigns a script to the Tooltip.
 
 ```lua
 scriptType:
@@ -2448,9 +2458,9 @@ scriptType:
   -> LibQTip-2.0.Tooltip
 ```
 
-Set the step size for the scroll bar
+ Set the step size for the scroll bar
 
-@_param_ `step` — The new step size.
+@*param* `step` — The new step size.
 
 ## Slider
 
@@ -2465,9 +2475,9 @@ LibQTip-2.0.Slider
   -> LibQTip-2.0.Tooltip
 ```
 
-Anchor the Tooltip to the given Frame, ensuring that it is always on screen.
+ Anchor the Tooltip to the given Frame, ensuring that it is always on screen.
 
-@_param_ `frame` — The Frame that will serve as the Tooltip anchor.
+@*param* `frame` — The Frame that will serve as the Tooltip anchor.
 
 ## Tooltip
 
@@ -2482,9 +2492,9 @@ LibQTip-2.0.Tooltip
   -> LibQTip-2.0.Tooltip
 ```
 
-Resizes the Tooltip to fit the screen and show a scrollbar if needed.
+ Resizes the Tooltip to fit the screen and show a scrollbar if needed.
 
-@_param_ `maxHeight` — Maximum Tooltip height, in pixels.
+@*param* `maxHeight` — Maximum Tooltip height, in pixels.
 
 ## VerticalCellMargin
 
@@ -2505,15 +2515,15 @@ number
 ## AcquireCell
 
 ```lua
-(method) LibQTip-2.0.TooltipManager:AcquireCell(tooltip: LibQTip-2.0.Tooltip, line: LibQTip-2.0.Line, column: LibQTip-2.0.Column, cellProvider: LibQTip-2.0.CellProvider)
+(method) LibQTip-2.0.TooltipManager:AcquireCell(tooltip: LibQTip-2.0.Tooltip, row: LibQTip-2.0.Row, column: LibQTip-2.0.Column, cellProvider: LibQTip-2.0.CellProvider)
   -> LibQTip-2.0.Cell
 ```
 
-Returns a Cell for the given Tooltip from the given CellProvider.
+ Returns a Cell for the given Tooltip from the given CellProvider.
 
-@_param_ `line` — Line index of the Cell.
+@*param* `row` — The Row containing the Cell.
 
-@_param_ `column` — Column index of the Cell.
+@*param* `column` — The Column containing the Cell.
 
 ## AcquireColumn
 
@@ -2522,13 +2532,13 @@ Returns a Cell for the given Tooltip from the given CellProvider.
   -> LibQTip-2.0.Column
 ```
 
-Returns a Column at the given index for the given Tooltip.
+ Returns a Column at the given index for the given Tooltip.
 
-@_param_ `tooltip` — The tooltip for which the Column is being acquired
+@*param* `tooltip` — The tooltip for which the Column is being acquired
 
-@_param_ `columnIndex` — Column number to set.
+@*param* `columnIndex` — Column number to set.
 
-@_param_ `horizontalJustification` — The horizontal justification of cells in this column ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
+@*param* `horizontalJustification` — The horizontal justification of cells in this column ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
 ```lua
 horizontalJustification:
@@ -2537,14 +2547,14 @@ horizontalJustification:
     | "CENTER"
 ```
 
-## AcquireLine
+## AcquireRow
 
 ```lua
-(method) LibQTip-2.0.TooltipManager:AcquireLine(tooltip: LibQTip-2.0.Tooltip, lineIndex: integer)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.TooltipManager:AcquireRow(tooltip: LibQTip-2.0.Tooltip, rowIndex: integer)
+  -> LibQTip-2.0.Row
 ```
 
-Returns a Line at the given index for the given Tooltip.
+ Returns a Row at the given index for the given Tooltip.
 
 ## AcquireTimer
 
@@ -2553,7 +2563,7 @@ Returns a Line at the given index for the given Tooltip.
   -> LibQTip-2.0.Timer
 ```
 
-Returns a Timer for the given Tooltip.
+ Returns a Timer for the given Tooltip.
 
 ## AcquireTooltip
 
@@ -2562,7 +2572,7 @@ Returns a Timer for the given Tooltip.
   -> LibQTip-2.0.Tooltip
 ```
 
-Returns a Tooltip.
+ Returns a Tooltip.
 
 ## ActiveReleases
 
@@ -2582,7 +2592,7 @@ table<string, LibQTip-2.0.Tooltip|nil>
 (method) LibQTip-2.0.TooltipManager:AdjustCellSizes(tooltip: LibQTip-2.0.Tooltip)
 ```
 
-Sets the widths of Cells and heights of Lines within the Tooltip, based on Cell contents.
+ Sets the widths of Cells and heights of Rows within the Tooltip, based on Cell contents.
 
 ## AdjustColumnWidth
 
@@ -2590,9 +2600,9 @@ Sets the widths of Cells and heights of Lines within the Tooltip, based on Cell 
 (method) LibQTip-2.0.TooltipManager:AdjustColumnWidth(column: LibQTip-2.0.Column, width: number)
 ```
 
-Sets the width of the provided Column to the specified value.
+ Sets the width of the provided Column to the specified value.
 
-Nothing will be done if the provided value is less than or equal to the current Column width.
+  Nothing will be done if the provided value is less than or equal to the current Column width.
 
 ## AdjustTooltipSize
 
@@ -2600,7 +2610,7 @@ Nothing will be done if the provided value is less than or equal to the current 
 (method) LibQTip-2.0.TooltipManager:AdjustTooltipSize(tooltip: LibQTip-2.0.Tooltip)
 ```
 
-Add 2 pixels to height so dangling letters (g, y, p, j, etc) are not clipped.
+ Add 2 pixels to height so dangling letters (g, y, p, j, etc) are not clipped.
 
 ## CleanupLayouts
 
@@ -2608,7 +2618,7 @@ Add 2 pixels to height so dangling letters (g, y, p, j, etc) are not clipped.
 (method) LibQTip-2.0.TooltipManager:CleanupLayouts()
 ```
 
-Adjusts Cell sizes for all Tooltips in the LayoutRegistry.
+ Adjusts Cell sizes for all Tooltips in the LayoutRegistry.
 
 ## ColumnHeap
 
@@ -2646,24 +2656,6 @@ string
 table<LibQTip-2.0.Tooltip, true|nil>
 ```
 
-## LineHeap
-
-```lua
-LibQTip-2.0.Line[]
-```
-
-## LineMetatable
-
-```lua
-table<"__index", LibQTip-2.0.Line>
-```
-
-## LinePrototype
-
-```lua
-LibQTip-2.0.Line
-```
-
 ## OnReleaseHandlers
 
 ```lua
@@ -2682,7 +2674,7 @@ TooltipPixelSize
 (method) LibQTip-2.0.TooltipManager:RegisterForCleanup(tooltip: LibQTip-2.0.Tooltip)
 ```
 
-Adds a Tooltip to the LayoutRegistry for cleanup.
+ Adds a Tooltip to the LayoutRegistry for cleanup.
 
 ## ReleaseCell
 
@@ -2690,7 +2682,7 @@ Adds a Tooltip to the LayoutRegistry for cleanup.
 (method) LibQTip-2.0.TooltipManager:ReleaseCell(cell: LibQTip-2.0.Cell)
 ```
 
-Releases a Cell to its CellProvider.
+ Releases a Cell to its CellProvider.
 
 ## ReleaseColumn
 
@@ -2698,15 +2690,15 @@ Releases a Cell to its CellProvider.
 (method) LibQTip-2.0.TooltipManager:ReleaseColumn(column: LibQTip-2.0.Column)
 ```
 
-Releases a Column to the TooltipManager's ColumnHeap.
+ Releases a Column to the TooltipManager's ColumnHeap.
 
-## ReleaseLine
+## ReleaseRow
 
 ```lua
-(method) LibQTip-2.0.TooltipManager:ReleaseLine(line: LibQTip-2.0.Line)
+(method) LibQTip-2.0.TooltipManager:ReleaseRow(row: LibQTip-2.0.Row)
 ```
 
-Releases a LineHeap to the TooltipManager's LineHeap.
+ Releases a Row to the TooltipManager's RowHeap.
 
 ## ReleaseTimer
 
@@ -2714,7 +2706,7 @@ Releases a LineHeap to the TooltipManager's LineHeap.
 (method) LibQTip-2.0.TooltipManager:ReleaseTimer(timerFrame: LibQTip-2.0.Timer)
 ```
 
-Releases a Timer to the TooltipManager's TimerHeap.
+ Releases a Timer to the TooltipManager's TimerHeap.
 
 ## ReleaseTooltip
 
@@ -2722,7 +2714,25 @@ Releases a Timer to the TooltipManager's TimerHeap.
 (method) LibQTip-2.0.TooltipManager:ReleaseTooltip(tooltip: LibQTip-2.0.Tooltip)
 ```
 
-Releases a Tooltip to the TooltipManager's TooltipHeap.
+ Releases a Tooltip to the TooltipManager's TooltipHeap.
+
+## RowHeap
+
+```lua
+LibQTip-2.0.Row[]
+```
+
+## RowMetatable
+
+```lua
+table<"__index", LibQTip-2.0.Row>
+```
+
+## RowPrototype
+
+```lua
+LibQTip-2.0.Row
+```
 
 ## SetTooltipSize
 
@@ -2730,11 +2740,11 @@ Releases a Tooltip to the TooltipManager's TooltipHeap.
 (method) LibQTip-2.0.TooltipManager:SetTooltipSize(tooltip: LibQTip-2.0.Tooltip, width: number, height: number)
 ```
 
-Sets the Tooltip's width and height.
+ Sets the Tooltip's width and height.
 
-@_param_ `width` — Width, in pixels.
+@*param* `width` — Width, in pixels.
 
-@_param_ `height` — Height, in pixels.
+@*param* `height` — Height, in pixels.
 
 ## TableHeap
 
@@ -2765,3 +2775,5 @@ table<"__index", LibQTip-2.0.Tooltip>
 ```lua
 LibQTip-2.0.Tooltip
 ```
+
+---
