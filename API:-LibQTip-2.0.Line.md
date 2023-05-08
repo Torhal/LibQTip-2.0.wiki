@@ -3,45 +3,69 @@
 ## GetCell
 
 ```lua
-(method) LibQTip-2.0.Line:GetCell(columnIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
+(method) LibQTip-2.0.Row:GetCell(columnIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
   -> LibQTip-2.0.Cell
 ```
 
-@_param_ `columnIndex` — Column index of the Cell.
+@*param* `columnIndex` — Column index of the Cell.
 
-@_param_ `cellProvider` — The CellProvider to use. Defaults to the Cell's Tooltip's default CellProvider.
+@*param* `cellProvider` — The CellProvider to use. Defaults to the Cell's Tooltip's default CellProvider.
+
+## Height
+
+```lua
+number
+```
+
+Height, in pixels.
+
+## Index
+
+```lua
+integer
+```
+
+The Row's index on its Tooltip
+
+## IsHeading
+
+```lua
+true
+```
+
+Determines whether the Tooltip's DefaultFont or DefaultHeadingFont should be used for Cells in this Row.
 
 ## SetColor
 
 ```lua
-(method) LibQTip-2.0.Line:SetColor(r?: number, g?: number, b?: number, a?: number)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.Row:SetColor(r?: number, g?: number, b?: number, a?: number)
+  -> LibQTip-2.0.Row
 ```
 
-Sets the background color for the Line.
+ Sets the background color for the Row.
 
-@_param_ `r` — Red color value of the Line. Defaults to the Tooltip's current red value.
+@*param* `r` — Red color value of the Row. Defaults to the Tooltip's current red value.
 
-@_param_ `g` — Green color value of the Line. Defaults to the Tooltip's current green value.
+@*param* `g` — Green color value of the Row. Defaults to the Tooltip's current green value.
 
-@_param_ `b` — Blue color value of the Line. Defaults to the Tooltip's current blue value.
+@*param* `b` — Blue color value of the Row. Defaults to the Tooltip's current blue value.
 
-@_param_ `a` — Alpha level of the Line. Defaults to 1.
+@*param* `a` — Alpha level of the Row. Defaults to 1.
 
 ## SetScript
 
 ```lua
-(method) LibQTip-2.0.Line:SetScript(scriptType: LibQTip-2.0.ScriptType, handler: fun(frame: Frame, ...any), arg?: string)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.Row:SetScript(scriptType: LibQTip-2.0.ScriptType, handler: fun(frame: Frame, ...any), arg?: string)
+  -> LibQTip-2.0.Row
 ```
 
-Assigns a script to the Line.
+ Assigns a script to the Row.
 
-@_param_ `scriptType` — The column ScriptType.
+@*param* `scriptType` — The column ScriptType.
 
-@_param_ `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
+@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
 
-@_param_ `arg` — Data to be passed to the script handler.
+@*param* `arg` — Data to be passed to the script handler.
 
 ```lua
 scriptType:
@@ -55,17 +79,16 @@ scriptType:
 ## SetTextColor
 
 ```lua
-(method) LibQTip-2.0.Line:SetTextColor(r?: number, g?: number, b?: number, a?: number)
-  -> LibQTip-2.0.Line
+(method) LibQTip-2.0.Row:SetTextColor(r?: number, g?: number, b?: number, a?: number)
+  -> LibQTip-2.0.Row
 ```
 
-Sets the text color for every Cell in the Line.
+ Sets the text color for every Cell in the Row.
 
-@_param_ `r` — Red color value of the Line's text. Defaults to the red value of the Tooltip's default Font.
+@*param* `r` — Red color value of the Row's text. Defaults to the red value of the Tooltip's default Font.
 
-@_param_ `g` — Green color value of the Line's text. Defaults to the green value of the Tooltip's default Font.
+@*param* `g` — Green color value of the Row's text. Defaults to the green value of the Tooltip's default Font.
 
-@_param_ `b` — Blue color value of the Line's text. Defaults to the blue value of the Tooltip's default Font.
+@*param* `b` — Blue color value of the Row's text. Defaults to the blue value of the Tooltip's default Font.
 
-@_param_ `a` — Alpha level of the Line's text. Defaults to 1.
-
+@*param* `a` — Alpha level of the Row's text. Defaults to 1.
