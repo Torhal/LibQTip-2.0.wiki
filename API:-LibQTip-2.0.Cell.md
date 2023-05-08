@@ -11,15 +11,15 @@
 
 ```lua
 (method) LibQTip-2.0.Cell:GetPosition()
-  -> lineIndex: number
+  -> rowIndex: number
   2. columnIndex: number
 ```
 
-Returns the Cell's position within the containing Tooltip.
+ Returns the Cell's position within the containing Tooltip.
 
-@_return_ `lineIndex` — The Line index of Cell.
+@*return* `rowIndex` — The Row index of Cell.
 
-@_return_ `columnIndex` — The Column index of Cell.
+@*return* `columnIndex` — The Column index of Cell.
 
 ## GetSize
 
@@ -29,11 +29,11 @@ Returns the Cell's position within the containing Tooltip.
   2. height: number
 ```
 
-Returns the size of the Cell.
+ Returns the size of the Cell.
 
-@_return_ `width` — The width of the Cell.
+@*return* `width` — The width of the Cell.
 
-@_return_ `height` — The height of the Cell.
+@*return* `height` — The height of the Cell.
 
 ## GetText
 
@@ -42,7 +42,7 @@ Returns the size of the Cell.
   -> string
 ```
 
-Returns the text of the Cell.
+ Returns the text of the Cell.
 
 ## GetTextColor
 
@@ -54,15 +54,15 @@ Returns the text of the Cell.
   4. a: number
 ```
 
-Returns the text color of the Cell.
+ Returns the text color of the Cell.
 
-@_return_ `r` — Red color value of the Cell's text.
+@*return* `r` — Red color value of the Cell's text.
 
-@_return_ `g` — Green color value of the Cell's text.
+@*return* `g` — Green color value of the Cell's text.
 
-@_return_ `b` — Blue color value of the Cell's text.
+@*return* `b` — Blue color value of the Cell's text.
 
-@_return_ `a` — Alpha level of the Cell's text.
+@*return* `a` — Alpha level of the Cell's text.
 
 ## OnContentChanged
 
@@ -70,7 +70,7 @@ Returns the text color of the Cell.
 (method) LibQTip-2.0.Cell:OnContentChanged()
 ```
 
-Invoked when the Cell's content changes.
+ Invoked when the Cell's content changes.
 
 ## OnCreation
 
@@ -78,7 +78,7 @@ Invoked when the Cell's content changes.
 (method) LibQTip-2.0.Cell:OnCreation()
 ```
 
-This method is called on newly created Cells for initialization.
+ This method is called on newly created Cells for initialization.
 
 ## OnRelease
 
@@ -86,7 +86,7 @@ This method is called on newly created Cells for initialization.
 (method) LibQTip-2.0.Cell:OnRelease()
 ```
 
-Invoked when the Cell is released back to its CellProvider.
+ Invoked when the Cell is released back to its CellProvider.
 
 ## SetColSpan
 
@@ -95,9 +95,9 @@ Invoked when the Cell is released back to its CellProvider.
   -> cell: LibQTip-2.0.Cell
 ```
 
-Sets the number of Columns the Cell will span. Defaults to 1.
+ Sets the number of Columns the Cell will span. Defaults to 1.
 
-@_param_ `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value.
+@*param* `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value.
 
 ## SetColor
 
@@ -106,15 +106,15 @@ Sets the number of Columns the Cell will span. Defaults to 1.
   -> cell: LibQTip-2.0.Cell
 ```
 
-Sets the background color for the Cell.
+ Sets the background color for the Cell.
 
-@_param_ `r` — Red color value of the Cell. Defaults to the Tooltip's current red value.
+@*param* `r` — Red color value of the Cell. Defaults to the Tooltip's current red value.
 
-@_param_ `g` — Green color value of the Cell. Defaults to the Tooltip's current green value.
+@*param* `g` — Green color value of the Cell. Defaults to the Tooltip's current green value.
 
-@_param_ `b` — Blue color value of the Cell. Defaults to the Tooltip's current blue value.
+@*param* `b` — Blue color value of the Cell. Defaults to the Tooltip's current blue value.
 
-@_param_ `a` — Alpha level of the Cell. Defaults to 1.
+@*param* `a` — Alpha level of the Cell. Defaults to 1.
 
 ## SetFont
 
@@ -123,7 +123,7 @@ Sets the background color for the Cell.
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `font` — The rendering font. Defaults to regular or header font, depending on the cell's designation. [Documentation](https://wowpedia.fandom.com/wiki/UIOBJECT_Font)
+@*param* `font` — The rendering Font. Defaults to the Tooltip's DefaultFont or DefaultHeadingFont, depending on the Cell's designation.
 
 ## SetJustifyH
 
@@ -132,7 +132,7 @@ Sets the background color for the Cell.
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `horizontalJustification` — Cell-specific justification to use.
+@*param* `horizontalJustification` — Cell-specific justification to use.
 
 ```lua
 horizontalJustification:
@@ -176,13 +176,13 @@ horizontalJustification:
   -> cell: LibQTip-2.0.Cell
 ```
 
-Assigns a script to the Cell.
+ Assigns a script to the Cell.
 
-@_param_ `scriptType` — The ScriptType to assign to the Cell.
+@*param* `scriptType` — The ScriptType to assign to the Cell.
 
-@_param_ `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
+@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
 
-@_param_ `arg` — Data to be passed to the script function.
+@*param* `arg` — Data to be passed to the script function.
 
 ```lua
 scriptType:
@@ -200,7 +200,7 @@ scriptType:
   -> cell: LibQTip-2.0.Cell
 ```
 
-@_param_ `text` — The text to display in the Cell.
+@*param* `text` — The text to display in the Cell.
 
 ## SetTextColor
 
@@ -209,13 +209,13 @@ scriptType:
   -> cell: LibQTip-2.0.Cell
 ```
 
-Sets the text color for the Cell.
+ Sets the text color for the Cell.
 
-@_param_ `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
+@*param* `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
 
-@_param_ `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
+@*param* `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
 
-@_param_ `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
+@*param* `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
 
-@_param_ `a` — Alpha level of the Cell's text. Defaults to 1.
+@*param* `a` — Alpha level of the Cell's text. Defaults to 1.
 
