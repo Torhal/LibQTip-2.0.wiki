@@ -11,30 +11,6 @@
 
 @*param* `cellProvider` — The CellProvider to use. Defaults to the Cell's Tooltip's default CellProvider.
 
-## Height
-
-```lua
-number
-```
-
-Height, in pixels.
-
-## Index
-
-```lua
-integer
-```
-
-The Row's index on its Tooltip
-
-## IsHeading
-
-```lua
-true
-```
-
-Determines whether the Tooltip's DefaultFont or DefaultHeadingFont should be used for Cells in this Row.
-
 ## SetColor
 
 ```lua
