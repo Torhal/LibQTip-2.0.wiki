@@ -4902,18 +4902,6 @@ The Tooltip this Cell belongs to.
 
 ---
 
-# LibQTip-2.0.ReleaseHandler
-
-
-```lua
-fun(frame: Frame, delay: number)
-```
-
-
----
-
-# LibQTip-2.0.Row
-
 ## Cells
 
 
@@ -5619,8 +5607,6 @@ number
 @*param* `delay` — Whole or fractional seconds.
 
 @*param* `alternateFrame` — If specified, the Tooltip will not be automatically hidden while the mouse pointer is over it.
-
-@*param* `releaseHandler` — Called when the Tooltip is released. Generally used to clean up a reference an AddOn has to the Tooltip, since another AddOn can subsequently acquire it.
 
  Usage:
 
