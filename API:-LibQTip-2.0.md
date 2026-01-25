@@ -1,10 +1,10 @@
-# Library
+# LibQTip-2.0
 
 ## AcquireTooltip
 
 
 ```lua
-(method) LibQTip-2.0:AcquireTooltip(key: string, numColumns?: number, ...JustifyH)
+(method) LibQTip-2.0:AcquireTooltip(key: string, numColumns?: number, ...JustifyHorizontal)
   -> LibQTip-2.0.Tooltip
 ```
 
@@ -25,15 +25,50 @@
  ```
  ***
 
+## CallbackRegistry
+
+
 ```lua
-...(param):
-    | "LEFT"
-    | "RIGHT"
-    | "CENTER"
-    | "LEFT"
-    | "RIGHT"
-    | "CENTER"
+LibQTip-2.0.CallbackRegistry
 ```
+
+CallbackHandler-1.0 interface.
+
+## CellMetatable
+
+
+```lua
+table<"__index", LibQTip-2.0.Cell>
+```
+
+The base metatable for all Cells.
+
+## CellPrototype
+
+
+```lua
+LibQTip-2.0.Cell
+```
+
+The prototype all Cells are derived from.
+
+## CellProviderKeys
+
+
+```lua
+string[]
+```
+
+List of registered CellProviders, sorted alphabetically.
+
+## CellProviderMetatable
+
+
+```lua
+table<"__index", LibQTip-2.0.CellProvider>
+```
+
+The base metatable for all CellProviders.
 
 ## CellProviderPairs
 
@@ -46,12 +81,30 @@
 
  Return an iterator on the registered CellProviders.
 
+## CellProviderPrototype
+
+
+```lua
+LibQTip-2.0.CellProvider
+```
+
+The prototype all CellProviders are derived from.
+
+## CellProviderRegistry
+
+
+```lua
+table<string, LibQTip-2.0.CellProvider|nil>
+```
+
+Registered CellProviders.
+
 ## CreateCellProvider
 
 
 ```lua
 (method) LibQTip-2.0:CreateCellProvider(templateCellProvider?: LibQTip-2.0.CellProvider)
-  -> values: CreateCellProviderValues
+  -> values: LibQTip-2.0.CreateCellProviderValues
 ```
 
  Creates a new CellProvider, using an existing CellProvider or the LibQTip-2.0 default CellProvider as a template.
@@ -59,6 +112,33 @@
 @*param* `templateCellProvider` — An existing CellProvider used as a template for the new CellProvider.
 
 @*return* `values` — The new CellProvider, new Cell prototype, and base Cell prototype.
+
+## DefaultCellPrototype
+
+
+```lua
+LibQTip-2.0.Cell
+```
+
+The library default Cell interface.
+
+## DefaultCellProvider
+
+
+```lua
+LibQTip-2.0.CellProvider
+```
+
+The library default CellProvider interface.
+
+## FrameMetatable
+
+
+```lua
+table<"__index", Frame>
+```
+
+Used for default Frame methods.
 
 ## GetCellProvider
 
@@ -82,11 +162,11 @@
 
  Returns an alphabetically-sorted list of all registered CellProvider keys.
 
-## IsAcquired
+## IsAcquiredTooltip
 
 
 ```lua
-(method) LibQTip-2.0:IsAcquired(key: string)
+(method) LibQTip-2.0:IsAcquiredTooltip(key: string)
   -> boolean
 ```
 
@@ -98,7 +178,7 @@
 
 
 ```lua
-fun(target: table, eventName: LibQTip-2.0.EventName, handler: string|fun(eventName: LibQTip-2.0.EventName, ...unknown))
+fun(target: table, eventName: "OnRegisterCellProvider"|"OnReleaseTooltip", handler: string|fun(eventName: "OnRegisterCellProvider"|"OnReleaseTooltip", ...unknown))
 ```
 
 CallbackHandler-1.0 interface.
@@ -130,6 +210,24 @@ CallbackHandler-1.0 interface.
 
 @*param* `tooltip` — The Tooltip to release. Any invalid values are silently ignored.
 
+## ScriptManager
+
+
+```lua
+LibQTip-2.0.ScriptManager
+```
+
+Manages all library Script interactions.
+
+## TooltipManager
+
+
+```lua
+LibQTip-2.0.TooltipManager
+```
+
+Manages all library Tooltip interactions.
+
 ## TooltipPairs
 
 
@@ -145,7 +243,14 @@ CallbackHandler-1.0 interface.
 
 
 ```lua
-fun(target: table, eventName: LibQTip-2.0.EventName)
+fun(target: table, eventName: "OnRegisterCellProvider"|"OnReleaseTooltip")
 ```
 
 CallbackHandler-1.0 interface.
+
+## Version
+
+
+```lua
+table
+```
