@@ -1,4 +1,4 @@
-# LibQTip-2.0.CellProvider
+# CellProvider
 
 ## AcquireCell
 
