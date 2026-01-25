@@ -1,6 +1,25 @@
 # Row
 
+## Cells
+
+
+```lua
+(LibQTip-2.0.Cell|nil)[]
+```
+
+Cells indexed by Column.
+
+## ColSpanCells
+
+
+```lua
+(true|nil)[]
+```
+
+A value of true means the Column index is part of a ColSpan.
+
 ## GetCell
+
 
 ```lua
 (method) LibQTip-2.0.Row:GetCell(columnIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
@@ -11,7 +30,56 @@
 
 @*param* `cellProvider` — The CellProvider to use. Defaults to the Cell's Tooltip's default CellProvider.
 
+## GetColor
+
+
+```lua
+(method) LibQTip-2.0.Row:GetColor()
+  -> red: number
+  2. green: number
+  3. blue: number
+  4. alpha: number
+```
+
+ Returns the RGBA numbers for the Row.
+
+@*return* `red` — Red color, from 0 to 1
+
+@*return* `green` — Green color, from 0 to 1
+
+@*return* `blue` — Blue color, from 0 to 1
+
+@*return* `alpha` — Alpha level, from 0 to 1
+
+## Height
+
+
+```lua
+number
+```
+
+Height, in pixels.
+
+## Index
+
+
+```lua
+integer
+```
+
+The Row's index on its Tooltip
+
+## IsHeading
+
+
+```lua
+true?
+```
+
+Determines whether the Tooltip's DefaultFont or DefaultHeadingFont should be used for Cells in this Row.
+
 ## SetColor
+
 
 ```lua
 (method) LibQTip-2.0.Row:SetColor(r?: number, g?: number, b?: number, a?: number)
@@ -30,8 +98,9 @@
 
 ## SetScript
 
+
 ```lua
-(method) LibQTip-2.0.Row:SetScript(scriptType: LibQTip-2.0.ScriptType, handler: fun(frame: Frame, ...any), arg?: string)
+(method) LibQTip-2.0.Row:SetScript(scriptType: "OnEnter"|"OnLeave"|"OnMouseDown"|"OnMouseUp"|"OnReceiveDrag", handler: fun(frame: Frame, ...any), arg?: string)
   -> LibQTip-2.0.Row
 ```
 
@@ -54,6 +123,7 @@ scriptType:
 
 ## SetTextColor
 
+
 ```lua
 (method) LibQTip-2.0.Row:SetTextColor(r?: number, g?: number, b?: number, a?: number)
   -> LibQTip-2.0.Row
@@ -68,3 +138,12 @@ scriptType:
 @*param* `b` — Blue color value of the Row's text. Defaults to the blue value of the Tooltip's default Font.
 
 @*param* `a` — Alpha level of the Row's text. Defaults to 1.
+
+## Tooltip
+
+
+```lua
+LibQTip-2.0.Tooltip
+```
+
+The Row's Tooltip.
