@@ -2,8 +2,9 @@
 
 ## AddColumn
 
+
 ```lua
-(method) LibQTip-2.0.Tooltip:AddColumn(horizontalJustification?: JustifyH)
+(method) LibQTip-2.0.Tooltip:AddColumn(horizontalJustification?: JustifyHorizontal)
   -> LibQTip-2.0.Column
 ```
 
@@ -11,14 +12,8 @@
 
 @*param* `horizontalJustification` — The horizontal justification of Cells in this Column ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
 
-```lua
-horizontalJustification:
-    | "LEFT"
-    | "RIGHT"
-    | "CENTER"
-```
-
 ## AddHeadingRow
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:AddHeadingRow(...string)
@@ -35,6 +30,7 @@ horizontalJustification:
 
 ## AddRow
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:AddRow(...string)
   -> row: LibQTip-2.0.Row
@@ -49,6 +45,7 @@ horizontalJustification:
 @*param* `...` — Value to be displayed in each Column of the Row.
 
 ## AddSeparator
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:AddSeparator(height?: number, r?: number, g?: number, b?: number, a?: number)
@@ -67,7 +64,17 @@ horizontalJustification:
 
 @*param* `a` — Alpha level of the separator. Defaults to 1.
 
+## AutoHideTimerFrame
+
+
+```lua
+(LibQTip-2.0.Timer)?
+```
+
+Allocated when :SetAutoHideDelay is used.
+
 ## Clear
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:Clear()
@@ -76,7 +83,53 @@ horizontalJustification:
 
  Reset the contents of the Tootip. The Column layout is preserved but all Rows are removed.
 
+## ColSpanWidths
+
+
+```lua
+table<string, number|nil>
+```
+
+Widths of ColSpans, keyed by index range.
+
+## Columns
+
+
+```lua
+(LibQTip-2.0.Column|nil)[]
+```
+
+Columns allocated to the Tooltip.
+
+## DefaultCellProvider
+
+
+```lua
+LibQTip-2.0.CellProvider
+```
+
+The default CellProvider to use for Cells allocated to the Tooltip.
+
+## DefaultFont
+
+
+```lua
+Font
+```
+
+The default font used for Rows.
+
+## DefaultHeadingFont
+
+
+```lua
+Font
+```
+
+The default font used for heading Rows.
+
 ## GetColumn
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:GetColumn(columnIndex: integer)
@@ -87,6 +140,7 @@ horizontalJustification:
 
 ## GetColumnCount
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:GetColumnCount()
   -> columnCount: number
@@ -95,6 +149,7 @@ horizontalJustification:
  Returns the total number of Columns on the Tooltip.
 
 ## GetDefaultCellProvider
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:GetDefaultCellProvider()
@@ -105,6 +160,7 @@ horizontalJustification:
 
 ## GetDefaultFont
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:GetDefaultFont()
   -> Font
@@ -114,6 +170,7 @@ horizontalJustification:
 
 ## GetDefaultHeadingFont
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:GetDefaultHeadingFont()
   -> Font
@@ -121,7 +178,34 @@ horizontalJustification:
 
  Return the Tooltip's DefaultHeadingFont used for heading Rows.
 
+## GetHighlightTexCoord
+
+
+```lua
+(method) LibQTip-2.0.Tooltip:GetHighlightTexCoord()
+  -> ULx: number
+  2. ULy: number
+  3. LLx: number
+  4. LLy: number
+  5. URx: number
+  6. URy: number
+  7. LRx: number
+  8. LRy: number
+```
+
+ Works identically to the default UI's texture:GetTexCoord() API, for the Tooltip's highlight Texture.
+
+## GetHighlightTexture
+
+
+```lua
+(method) LibQTip-2.0.Tooltip:GetHighlightTexture()
+```
+
+ Returns the Tooltip's highlight Texture.
+
 ## GetRow
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:GetRow(rowIndex: integer)
@@ -132,6 +216,7 @@ horizontalJustification:
 
 ## GetRowCount
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:GetRowCount()
   -> rowCount: number
@@ -139,7 +224,45 @@ horizontalJustification:
 
  Returns the total number of Rows on the Tooltip.
 
+## GetScrollStep
+
+
+```lua
+(method) LibQTip-2.0.Tooltip:GetScrollStep()
+  -> number
+```
+
+ Returns the step size for the Tooltip's scroll bar.
+
+## Height
+
+
+```lua
+number
+```
+
+Height, in pixels.
+
+## HighlightFrame
+
+
+```lua
+Frame
+```
+
+The Frame for the HighlightTexture. Used for mouse-enabled Scripts.
+
+## HighlightTexture
+
+
+```lua
+Texture
+```
+
+The texture used for Frames with mouse-enabled Scripts set on them.
+
 ## HookScript
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:HookScript()
@@ -147,7 +270,17 @@ horizontalJustification:
 
  Disallow the use of the HookScript method to avoid one AddOn breaking all others.
 
+## HorizontalCellMargin
+
+
+```lua
+number
+```
+
+Horizontal Cell margin, in pixels.
+
 ## IsAcquiredBy
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:IsAcquiredBy(key: string)
@@ -158,7 +291,26 @@ horizontalJustification:
 
 @*param* `key` — The key to check.
 
+## Key
+
+
+```lua
+string
+```
+
+The key used to acquire the Tooltip.
+
+## MaxHeight
+
+
+```lua
+number?
+```
+
+The maximum Tooltip height, in pixels. Contents larger than this value will be scrollable.
+
 ## Release
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:Release()
@@ -166,10 +318,50 @@ horizontalJustification:
 
  Convenience wrapper on LibQTip to release the Tooltip.
 
-## SetAutoHideDelay
+## Rows
+
 
 ```lua
-(method) LibQTip-2.0.Tooltip:SetAutoHideDelay(delay?: number, alternateFrame?: Frame, releaseHandler?: LibQTip-2.0.ReleaseHandler)
+(LibQTip-2.0.Row|nil)[]
+```
+
+Rows allocated to the Tooltip.
+
+## Scripts
+
+
+```lua
+table<"OnEnter"|"OnLeave"|"OnMouseDown"|"OnMouseUp"|"OnReceiveDrag", true|nil>?
+```
+
+Currently-set Scripts on the Tooltip.
+
+## ScrollChild
+
+
+```lua
+Frame
+```
+
+## ScrollFrame
+
+
+```lua
+ScrollFrame
+```
+
+## ScrollStep
+
+
+```lua
+number
+```
+
+## SetAutoHideDelay
+
+
+```lua
+(method) LibQTip-2.0.Tooltip:SetAutoHideDelay(delay?: number, alternateFrame?: Frame)
   -> LibQTip-2.0.Tooltip
 ```
 
@@ -178,8 +370,6 @@ horizontalJustification:
 @*param* `delay` — Whole or fractional seconds.
 
 @*param* `alternateFrame` — If specified, the Tooltip will not be automatically hidden while the mouse pointer is over it.
-
-@*param* `releaseHandler` — Called when the Tooltip is released. Generally used to clean up a reference an AddOn has to the Tooltip, since another AddOn can subsequently acquire it.
 
  Usage:
 
@@ -190,6 +380,7 @@ horizontalJustification:
  :SetAutoHideDelay() => disable auto-hiding (default)
 
 ## SetCellMarginH
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:SetCellMarginH(size: integer)
@@ -204,6 +395,7 @@ horizontalJustification:
 
 ## SetCellMarginV
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:SetCellMarginV(size: integer)
   -> LibQTip-2.0.Tooltip
@@ -217,8 +409,9 @@ horizontalJustification:
 
 ## SetColumnLayout
 
+
 ```lua
-(method) LibQTip-2.0.Tooltip:SetColumnLayout(columnCount: number, ...JustifyH)
+(method) LibQTip-2.0.Tooltip:SetColumnLayout(columnCount: number, ...JustifyHorizontal)
   -> LibQTip-2.0.Tooltip
 ```
 
@@ -232,21 +425,13 @@ horizontalJustification:
 
  ***
  Example Tooltip with 5 columns justified as left, center, left, left, left:
-
  ``` lua
  tooltip:SetColumnLayout(5, "LEFT", "CENTER")
  ```
-
  ***
 
-```lua
-...(param):
-    | "LEFT"
-    | "RIGHT"
-    | "CENTER"
-```
-
 ## SetDefaultCellProvider
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:SetDefaultCellProvider(cellProvider: LibQTip-2.0.CellProvider)
@@ -259,6 +444,7 @@ horizontalJustification:
 
 ## SetDefaultFont
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:SetDefaultFont(font: Font|FontObject)
   -> LibQTip-2.0.Tooltip
@@ -269,6 +455,7 @@ horizontalJustification:
 @*param* `font` — The new default [Font](https://wowpedia.fandom.com/wiki/UIOBJECT_Font).
 
 ## SetDefaultHeadingFont
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:SetDefaultHeadingFont(font: Font|FontObject)
@@ -281,6 +468,7 @@ horizontalJustification:
 
 ## SetHighlightTexCoord
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:SetHighlightTexCoord(...number)
   -> LibQTip-2.0.Tooltip
@@ -292,8 +480,9 @@ horizontalJustification:
 
 ## SetHighlightTexture
 
+
 ```lua
-(method) LibQTip-2.0.Tooltip:SetHighlightTexture(...string)
+(method) LibQTip-2.0.Tooltip:SetHighlightTexture(filePath: string|number, horizontalWrap?: WrapMode, verticalWrap?: string, filterMode?: FilterMode)
   -> LibQTip-2.0.Tooltip
 ```
 
@@ -301,12 +490,29 @@ horizontalJustification:
 
  Works identically to the default UI's texture:SetTexture() API.
 
-@*param* `...` — Arguments to pass to texture:SetTexture()
+@*param* `filePath` — Path to a texture (usually in Interface\\) or a FileDataID.
+
+@*param* `horizontalWrap` — How to sample texture coordinates beyond the (0, 1) range horizontally.
+
+@*param* `verticalWrap` — How to sample texture coordinates beyond the (0, 1) range vertically.
+
+## SetMaxHeight
+
+
+```lua
+(method) LibQTip-2.0.Tooltip:SetMaxHeight(height: number)
+  -> LibQTip-2.0.Tooltip
+```
+
+ Sets the maximum Tooltip height, in pixels.
+
+@*param* `height` — The maximum height to set.
 
 ## SetScript
 
+
 ```lua
-(method) LibQTip-2.0.Tooltip:SetScript(scriptType: "OnMouseWheel"|LibQTip-2.0.ScriptType, handler?: fun(arg: any, ...any))
+(method) LibQTip-2.0.Tooltip:SetScript(scriptType: "OnEnter"|"OnLeave"|"OnMouseDown"|"OnMouseUp"|"OnMouseWheel"...(+1), handler?: fun(arg: any, ...any))
   -> LibQTip-2.0.Tooltip
 ```
 
@@ -324,16 +530,27 @@ scriptType:
 
 ## SetScrollStep
 
+
 ```lua
 (method) LibQTip-2.0.Tooltip:SetScrollStep(step: number)
   -> LibQTip-2.0.Tooltip
 ```
 
- Set the step size for the scroll bar
+ Set the step size for the scroll bar.
 
 @*param* `step` — The new step size.
 
+## Slider
+
+
+```lua
+LibQTip-2.0.Slider
+```
+
+The Slider used to control scrolling within the Tooltip.
+
 ## SmartAnchorTo
+
 
 ```lua
 (method) LibQTip-2.0.Tooltip:SmartAnchorTo(frame: Frame)
@@ -344,13 +561,33 @@ scriptType:
 
 @*param* `frame` — The Frame that will serve as the Tooltip anchor.
 
-## UpdateScrolling
+## UpdateLayout
+
 
 ```lua
-(method) LibQTip-2.0.Tooltip:UpdateScrolling(maxHeight?: number)
+(method) LibQTip-2.0.Tooltip:UpdateLayout()
   -> LibQTip-2.0.Tooltip
 ```
 
  Resizes the Tooltip to fit the screen and show a scrollbar if needed.
 
-@*param* `maxHeight` — Maximum Tooltip height, in pixels.
+## VerticalCellMargin
+
+
+```lua
+number
+```
+
+Vertical Cell margin, in pixels.
+
+## Width
+
+
+```lua
+number
+```
+
+Width, in pixels.
+
+
+---
