@@ -1,483 +1,551 @@
-# Cell
+Inherits: [LibQTip-2.0.ScriptFrame](LibQTip-2.0.ScriptFrame.md), BackdropTemplate, Frame, Region, ScriptRegion, Object, FrameScriptObject, ScriptRegionResizing, AnimatableObject, ScriptObject, BackdropTemplateMixin, ColorMixin
 
-## CellProvider
+## Fields
 
+| Name | Type | Description |
+|------|------|-------------|
+| CellProvider | `LibQTip-2.0.CellProvider` |  |
+| ColSpan | `number` |  |
+| ColumnIndex | `number` |  |
+| FontString | `FontString` |  |
+| HorizontalJustification | `"LEFT" \| "RIGHT" \| "CENTER"` |  |
+| LeftPadding | `number` |  |
+| MaxWidth | `number?` |  |
+| MinWidth | `number?` |  |
+| RightPadding | `number` |  |
+| RowIndex | `number` |  |
+| Tooltip | `LibQTip-2.0.Tooltip` |  |
+
+## Methods
+
+### GetColSpan
 
 ```lua
-LibQTip-2.0.CellProvider
+function LibQTip-2.0.Cell:GetColSpan()
+  -> any
 ```
 
-The CellProvider responsible for Cells of this type.
+Returns the ColSpan value of the Cell.
 
-## ColSpan
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `any` |  |
+
+### GetColor
 
 ```lua
-integer
+function LibQTip-2.0.Cell:GetColor()
+  -> number, number, number, number
 ```
 
-The number of columns the cell will span. Defaults to 1.
+Returns the RGBA numbers for the Cell.
 
-## ColumnIndex
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `red` | `number` |  |
+| `green` | `number` |  |
+| `blue` | `number` |  |
+| `alpha` | `number` |  |
+
+### GetContentHeight
 
 ```lua
-integer
+function LibQTip-2.0.Cell:GetContentHeight()
+  -> number
 ```
 
-The Column index of Cell.
+Returns the height of the Cell's FontString.
 
-## FontString
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `height` | `number` |  |
+
+### GetFont
 
 ```lua
-FontString
+function LibQTip-2.0.Cell:GetFont()
+  -> ...any
 ```
 
-The FontString used to set and display textual values on the Cell.
+Returns the Cell's font path, height, and flags.
 
-## GetColSpan
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `...any` |  |
+
+### GetFontObject
 
 ```lua
-(method) LibQTip-2.0.Cell:GetColSpan()
-  -> integer
+function LibQTip-2.0.Cell:GetFontObject()
+  -> ...any
 ```
 
- Returns the ColSpan value of the Cell.
+Returns the FontObject assigned to the Cell.
 
-## GetColor
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `...any` |  |
+
+### GetJustifyH
 
 ```lua
-(method) LibQTip-2.0.Cell:GetColor()
-  -> red: number
-  2. green: number
-  3. blue: number
-  4. alpha: number
+function LibQTip-2.0.Cell:GetJustifyH()
+  -> any
 ```
 
- Returns the RGBA numbers for the Cell.
+**Returns:**
 
-@*return* `red` — Red color, from 0 to 1
+| Type | Description |
+|------|-------------|
+| `any` |  |
 
-@*return* `green` — Green color, from 0 to 1
-
-@*return* `blue` — Blue color, from 0 to 1
-
-@*return* `alpha` — Alpha level, from 0 to 1
-
-## GetContentHeight
-
+### GetLeftPadding
 
 ```lua
-(method) LibQTip-2.0.Cell:GetContentHeight()
-  -> height: number
+function LibQTip-2.0.Cell:GetLeftPadding()
+  -> any
 ```
 
- Returns the height of the Cell's FontString.
+Returns the left pixel padding of the Cell.
 
-## GetFont
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `any` |  |
+
+### GetMaxWidth
 
 ```lua
-(method) LibQTip-2.0.Cell:GetFont()
+function LibQTip-2.0.Cell:GetMaxWidth()
+  -> number?
 ```
 
- Returns the Cell's font path, height, and flags.
+Returns the maximum width of the Cell.
 
-## GetFontObject
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `number?` |  |
+
+### GetMinWidth
 
 ```lua
-(method) LibQTip-2.0.Cell:GetFontObject()
+function LibQTip-2.0.Cell:GetMinWidth()
+  -> number?
 ```
 
- Returns the FontObject assigned to the Cell.
+Returns the minimum width of the Cell.
 
-## GetJustifyH
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `number?` |  |
+
+### GetPosition
 
 ```lua
-(method) LibQTip-2.0.Cell:GetJustifyH()
-  -> JustifyHorizontal
+function LibQTip-2.0.Cell:GetPosition()
+  -> number, number
 ```
 
-## GetLeftPadding
+Returns the Cell's position within the containing Tooltip.
 
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `rowIndex` | `number` |  |
+| `columnIndex` | `number` |  |
+
+### GetRightPadding
 
 ```lua
-(method) LibQTip-2.0.Cell:GetLeftPadding()
-  -> integer
+function LibQTip-2.0.Cell:GetRightPadding()
+  -> number
 ```
 
- Returns the left pixel padding of the Cell.
+Returns the right pixel padding of the Cell.
 
-## GetMaxWidth
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `number` |  |
+
+### GetSize
 
 ```lua
-(method) LibQTip-2.0.Cell:GetMaxWidth()
-  -> integer|nil
+function LibQTip-2.0.Cell:GetSize()
+  -> number, number
 ```
 
- Returns the maximum width of the Cell.
+Returns the size of the Cell.
 
-## GetMinWidth
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `width` | `number` |  |
+| `height` | `number` |  |
 
-```lua
-(method) LibQTip-2.0.Cell:GetMinWidth()
-  -> integer|nil
-```
-
- Returns the minimum width of the Cell.
-
-## GetPosition
-
+### GetText
 
 ```lua
-(method) LibQTip-2.0.Cell:GetPosition()
-  -> rowIndex: number
-  2. columnIndex: number
-```
-
- Returns the Cell's position within the containing Tooltip.
-
-@*return* `rowIndex` — The Row index of Cell.
-
-@*return* `columnIndex` — The Column index of Cell.
-
-## GetRightPadding
-
-
-```lua
-(method) LibQTip-2.0.Cell:GetRightPadding()
-  -> integer
-```
-
- Returns the right pixel padding of the Cell.
-
-## GetSize
-
-
-```lua
-(method) LibQTip-2.0.Cell:GetSize()
-  -> width: number
-  2. height: number
-```
-
- Returns the size of the Cell.
-
-@*return* `width` — The width of the Cell.
-
-@*return* `height` — The height of the Cell.
-
-## GetText
-
-
-```lua
-(method) LibQTip-2.0.Cell:GetText()
+function LibQTip-2.0.Cell:GetText()
   -> string?
 ```
 
- Returns the text of the Cell.
+Returns the text of the Cell.
 
-## GetTextColor
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `string?` |  |
 
-```lua
-(method) LibQTip-2.0.Cell:GetTextColor()
-  -> r: number
-  2. g: number
-  3. b: number
-  4. a: number
-```
-
- Returns the text color of the Cell.
-
-@*return* `r` — Red color value of the Cell's text.
-
-@*return* `g` — Green color value of the Cell's text.
-
-@*return* `b` — Blue color value of the Cell's text.
-
-@*return* `a` — Alpha level of the Cell's text.
-
-## HorizontalJustification
-
+### GetTextColor
 
 ```lua
-JustifyHorizontal
+function LibQTip-2.0.Cell:GetTextColor()
+  -> number, number, number, number
 ```
 
-Cell-specific justification to use ("CENTER", "LEFT" or "RIGHT"). Defaults to the justification of the Column where the Cell resides.
+Returns the text color of the Cell.
 
-## LeftPadding
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `r` | `number` |  |
+| `g` | `number` |  |
+| `b` | `number` |  |
+| `a` | `number` |  |
+
+### OnContentChanged
 
 ```lua
-integer
+function LibQTip-2.0.Cell:OnContentChanged()
 ```
 
-Pixel padding on the left side of the Cell's value. Defaults to 0.
+Invoked when the Cell's content changes.
 
-## MaxWidth
-
+### OnCreation
 
 ```lua
-integer?
+function LibQTip-2.0.Cell:OnCreation()
 ```
 
-The maximum width (in pixels) of the Cell. If the Cell's value is textual and exceeds this width, it will wrap to a new line. Must not be less than the value of MinWidth.
+Invoked on newly created Cells for initialization.
 
-## MinWidth
-
+### OnRelease
 
 ```lua
-integer?
+function LibQTip-2.0.Cell:OnRelease()
 ```
 
-The minimum width (in pixels) of the Cell. Must not exceed the value of MaxWidth.
+Invoked when the Cell is released back to its CellProvider.
 
-## OnContentChanged
-
+### SetColSpan
 
 ```lua
-(method) LibQTip-2.0.Cell:OnContentChanged()
+function LibQTip-2.0.Cell:SetColSpan(size)
+  -> LibQTip-2.0.Cell
 ```
 
- Invoked when the Cell's content changes.
+Sets the number of Columns the Cell will span. Defaults to 1.
 
-## OnCreation
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `size` | `integer` | The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetColor
 
 ```lua
-(method) LibQTip-2.0.Cell:OnCreation()
+function LibQTip-2.0.Cell:SetColor(r, g, b, a)
+  -> LibQTip-2.0.Cell
 ```
 
- This method is called on newly created Cells for initialization.
+Sets the background color for the Cell.
 
-## OnRelease
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `r` | `number` | Red color value of the Cell. Defaults to the Tooltip's current red value. |
+| `g` | `number` | Green color value of the Cell. Defaults to the Tooltip's current green value. |
+| `b` | `number` | Blue color value of the Cell. Defaults to the Tooltip's current blue value. |
+| `a` | `number` | Alpha level of the Cell. Defaults to 1. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetFont
 
 ```lua
-(method) LibQTip-2.0.Cell:OnRelease()
+function LibQTip-2.0.Cell:SetFont(path, height, flags)
+  -> LibQTip-2.0.Cell
 ```
 
- Invoked when the Cell is released back to its CellProvider.
+Sets the Cell's basic font properties.
 
-## RightPadding
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `path` | `string` | Path to the font file. |
+| `height` | `number` | Size in points. |
+| `flags` | `string` | Any comma-delimited combination of OUTLINE, THICK and MONOCHROME; otherwise must be at least an empty string. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetFontObject
 
 ```lua
-integer
+function LibQTip-2.0.Cell:SetFontObject(font)
+  -> LibQTip-2.0.Cell
 ```
 
-Pixel padding on the right side of the Cell's value. Defaults to 0.
+Sets the FontObject for the Cell's FontString.
 
-## RowIndex
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `font` | `FontObject \| Font` | The rendering Font. Defaults to the Tooltip's DefaultFont or DefaultHeadingFont, depending on the Cell's designation. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetFormattedText
 
 ```lua
-integer
+function LibQTip-2.0.Cell:SetFormattedText(format, ...)
+  -> LibQTip-2.0.Cell
 ```
 
-The Row index of Cell.
+Sets the text displayed in the Cell using format specifiers.
+***
+Equivalent to:
+``` lua
+cell:SetText(string.format("format", value))
+```
+...but does not create a throwaway Lua string object, resulting in greater memory-usage efficiency.
+***
 
-## SetColSpan
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `format` | `string` | The format specifiers for the text to display in the Cell. |
+| `...` | `unknown` | A list of values to be included in the formatted string. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetJustifyH
 
 ```lua
-(method) LibQTip-2.0.Cell:SetColSpan(size: integer)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetJustifyH(horizontalJustification)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the number of Columns the Cell will span. Defaults to 1.
+Sets the horizontal justification of the Cell's FontString.
 
-@*param* `size` — The number of Columns the Cell will span. Providing a negative or zero size will count back from the rightmost Column and update the ColSpan to its effective value.
+**Parameters:**
 
-## SetColor
+| Name | Type | Description |
+|------|------|-------------|
+| `horizontalJustification` | `JustifyHorizontal` | Cell-specific justification to use. |
 
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetLeftPadding
 
 ```lua
-(method) LibQTip-2.0.Cell:SetColor(r?: number, g?: number, b?: number, a?: number)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetLeftPadding(pixels)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the background color for the Cell.
+Sets the left pixel padding of the Cell.
 
-@*param* `r` — Red color value of the Cell. Defaults to the Tooltip's current red value.
+**Parameters:**
 
-@*param* `g` — Green color value of the Cell. Defaults to the Tooltip's current green value.
+| Name | Type | Description |
+|------|------|-------------|
+| `pixels` | `integer` |  |
 
-@*param* `b` — Blue color value of the Cell. Defaults to the Tooltip's current blue value.
+**Returns:**
 
-@*param* `a` — Alpha level of the Cell. Defaults to 1.
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
 
-## SetFont
-
+### SetMaxWidth
 
 ```lua
-(method) LibQTip-2.0.Cell:SetFont(path: string, height: number, flags: string)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetMaxWidth(maxWidth)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the Cell's basic font properties.
+Sets the maximum width of the Cell.
 
-@*param* `path` — Path to the font file.
+**Parameters:**
 
-@*param* `height` — Size in points.
+| Name | Type | Description |
+|------|------|-------------|
+| `maxWidth` | `integer` |  |
 
-@*param* `flags` — Any comma-delimited combination of OUTLINE, THICK and MONOCHROME; otherwise must be at least an empty string.
+**Returns:**
 
-## SetFontObject
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
 
+### SetMinWidth
 
 ```lua
-(method) LibQTip-2.0.Cell:SetFontObject(font?: Font|FontObject)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetMinWidth(minWidth)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the FontObject for the Cell's FontString.
+Sets the minimum width of the Cell.
 
-@*param* `font` — The rendering Font. Defaults to the Tooltip's DefaultFont or DefaultHeadingFont, depending on the Cell's designation.
+**Parameters:**
 
-## SetFormattedText
+| Name | Type | Description |
+|------|------|-------------|
+| `minWidth` | `integer` |  |
 
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetRightPadding
 
 ```lua
-(method) LibQTip-2.0.Cell:SetFormattedText(format: string, ...unknown)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetRightPadding(pixels)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the text displayed in the Cell using format specifiers.
- ***
- Equivalent to:
+Sets the right pixel padding of the Cell.
 
- ``` lua
- cell:SetText(string.format("format", value))
- ```
+**Parameters:**
 
- ...but does not create a throwaway Lua string object, resulting in greater memory-usage efficiency.
- ***
+| Name | Type | Description |
+|------|------|-------------|
+| `pixels` | `integer` |  |
 
-@*param* `format` — The format specifiers for the text to display in the Cell.
+**Returns:**
 
-@*param* `...` — A list of values to be included in the formatted string.
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
 
-## SetJustifyH
-
+### SetScript
 
 ```lua
-(method) LibQTip-2.0.Cell:SetJustifyH(horizontalJustification: JustifyHorizontal)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetScript(scriptType, handler, arg)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the horizontal justification of the Cell's FontString.
+Assigns a script to the Cell.
 
-@*param* `horizontalJustification` — Cell-specific justification to use.
+**Parameters:**
 
-## SetLeftPadding
+| Name | Type | Description |
+|------|------|-------------|
+| `scriptType` | `LibQTip-2.0.ScriptType` | The ScriptType to assign to the Cell. |
+| `handler` | `fun(frame: Frame, ...)` | The function called when the script is run. Parameters conform to the given ScriptType. |
+| `arg` | `unknown` | Data to be passed to the script function. |
 
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetText
 
 ```lua
-(method) LibQTip-2.0.Cell:SetLeftPadding(pixels: integer)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetText(text)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the left pixel padding of the Cell.
+Sets the text displayed in the Cell.
 
-## SetMaxWidth
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `text` | `string` | The text to display in the Cell. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### SetTextColor
 
 ```lua
-(method) LibQTip-2.0.Cell:SetMaxWidth(maxWidth?: integer)
-  -> cell: LibQTip-2.0.Cell
+function LibQTip-2.0.Cell:SetTextColor(r, g, b, a)
+  -> LibQTip-2.0.Cell
 ```
 
- Sets the maximum width of the Cell.
+Sets the text color for the Cell.
 
-## SetMinWidth
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `r` | `number` | Red color value of the Cell's text. Defaults to the red value of the Cell's FontString. |
+| `g` | `number` | Green color value of the Cell's text. Defaults to the green value of the Cell's FontString. |
+| `b` | `number` | Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString. |
+| `a` | `number` | Alpha level of the Cell's text. Defaults to 1. |
 
-```lua
-(method) LibQTip-2.0.Cell:SetMinWidth(minWidth?: integer)
-  -> cell: LibQTip-2.0.Cell
-```
+**Returns:**
 
- Sets the minimum width of the Cell.
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
 
-## SetRightPadding
-
-
-```lua
-(method) LibQTip-2.0.Cell:SetRightPadding(pixels: integer)
-  -> cell: LibQTip-2.0.Cell
-```
-
- Sets the right pixel padding of the Cell.
-
-## SetScript
-
-
-```lua
-(method) LibQTip-2.0.Cell:SetScript(scriptType: "OnEnter"|"OnLeave"|"OnMouseDown"|"OnMouseUp"|"OnReceiveDrag", handler: fun(frame: Frame, ...any), arg?: unknown)
-  -> cell: LibQTip-2.0.Cell
-```
-
- Assigns a script to the Cell.
-
-@*param* `scriptType` — The ScriptType to assign to the Cell.
-
-@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
-
-@*param* `arg` — Data to be passed to the script function.
-
-```lua
-scriptType:
-    | "OnEnter"
-    | "OnLeave"
-    | "OnMouseDown"
-    | "OnMouseUp"
-    | "OnReceiveDrag"
-```
-
-## SetText
-
-
-```lua
-(method) LibQTip-2.0.Cell:SetText(text: string)
-  -> cell: LibQTip-2.0.Cell
-```
-
- Sets the text displayed in the Cell.
-
-@*param* `text` — The text to display in the Cell.
-
-## SetTextColor
-
-
-```lua
-(method) LibQTip-2.0.Cell:SetTextColor(r?: number, g?: number, b?: number, a?: number)
-  -> cell: LibQTip-2.0.Cell
-```
-
- Sets the text color for the Cell.
-
-@*param* `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
-
-@*param* `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
-
-@*param* `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
-
-@*param* `a` — Alpha level of the Cell's text. Defaults to 1.
-
-## Tooltip
-
-
-```lua
-LibQTip-2.0.Tooltip
-```
-
-The Tooltip this Cell belongs to.
