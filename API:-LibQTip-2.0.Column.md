@@ -1,138 +1,121 @@
-# Column
+Inherits: [LibQTip-2.0.ScriptFrame](LibQTip-2.0.ScriptFrame.md), BackdropTemplate, Frame, Region, ScriptRegion, Object, FrameScriptObject, ScriptRegionResizing, AnimatableObject, ScriptObject, BackdropTemplateMixin
 
-## Cells
+## Fields
 
+| Name | Type | Description |
+|------|------|-------------|
+| Cells | `LibQTip-2.0.Cell[]` | Cells indexed by Row. |
+| HorizontalJustification | `"LEFT" \| "RIGHT" \| "CENTER"` | Default justification to use for Cells in this Column. |
+| Index | `number` | The Column's index on its Tooltip |
+| Tooltip | `LibQTip-2.0.Tooltip` | The Column's Tooltip. |
+| Width | `number` | Width, in pixels. |
+
+## Methods
+
+### GetCell
 
 ```lua
-LibQTip-2.0.Cell[]
-```
-
-Cells indexed by Row.
-
-## GetCell
-
-
-```lua
-(method) LibQTip-2.0.Column:GetCell(rowIndex: integer, cellProvider?: LibQTip-2.0.CellProvider)
+function LibQTip-2.0.Column:GetCell(rowIndex, cellProvider)
   -> LibQTip-2.0.Cell
 ```
 
-@*param* `rowIndex` — Row index of the Cell.
+**Parameters:**
 
-@*param* `cellProvider` — CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider.
+| Name | Type | Description |
+|------|------|-------------|
+| `rowIndex` | `integer` | Row index of the Cell. |
+| `cellProvider` | `LibQTip-2.0.CellProvider` | CellProvider to use instead of the default one. Defaults to LibQTip.DefaultCellProvider. |
 
-## GetColor
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `LibQTip-2.0.Cell` |  |
 
-```lua
-(method) LibQTip-2.0.Column:GetColor()
-  -> red: number
-  2. green: number
-  3. blue: number
-  4. alpha: number
-```
-
- Returns the RGBA numbers for the Column.
-
-@*return* `red` — Red color, from 0 to 1
-
-@*return* `green` — Green color, from 0 to 1
-
-@*return* `blue` — Blue color, from 0 to 1
-
-@*return* `alpha` — Alpha level, from 0 to 1
-
-## HorizontalJustification
-
+### GetColor
 
 ```lua
-JustifyHorizontal
+function LibQTip-2.0.Column:GetColor()
+  -> number, number, number, number
 ```
 
-Default justification to use for Cells in this Column.
+Returns the RGBA numbers for the Column.
 
-## Index
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `red` | `number` |  |
+| `green` | `number` |  |
+| `blue` | `number` |  |
+| `alpha` | `number` |  |
+
+### SetColor
 
 ```lua
-integer
+function LibQTip-2.0.Column:SetColor(r, g, b, a)
+  -> LibQTip-2.0.Column
 ```
 
-The Column's index on its Tooltip
+Sets the background color for the Column.
 
-## SetColor
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `r` | `number` | Red color value of the Column. Defaults to the Tooltip's current red value. |
+| `g` | `number` | Green color value of the Column. Defaults to the Tooltip's current green value. |
+| `b` | `number` | Blue color value of the Column. Defaults to the Tooltip's current blue value. |
+| `a` | `number` | Alpha level of the Column. Defaults to 1. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `column` | `LibQTip-2.0.Column` |  |
+
+### SetScript
 
 ```lua
-(method) LibQTip-2.0.Column:SetColor(r?: number, g?: number, b?: number, a?: number)
-  -> column: LibQTip-2.0.Column
+function LibQTip-2.0.Column:SetScript(scriptType, handler, arg)
+  -> LibQTip-2.0.Column
 ```
 
- Sets the background color for the Column.
+**Parameters:**
 
-@*param* `r` — Red color value of the Column. Defaults to the Tooltip's current red value.
+| Name | Type | Description |
+|------|------|-------------|
+| `scriptType` | `LibQTip-2.0.ScriptType` | The ScriptType to assign to the Column. |
+| `handler` | `fun(frame: Frame, ...)` | The function called when the script is run. Parameters conform to the given ScriptType. |
+| `arg` | `unknown` | Data to be passed to the script function. |
 
-@*param* `g` — Green color value of the Column. Defaults to the Tooltip's current green value.
+**Returns:**
 
-@*param* `b` — Blue color value of the Column. Defaults to the Tooltip's current blue value.
+| Name | Type | Description |
+|------|------|-------------|
+| `column` | `LibQTip-2.0.Column` |  |
 
-@*param* `a` — Alpha level of the Column. Defaults to 1.
-
-## SetScript
-
+### SetTextColor
 
 ```lua
-(method) LibQTip-2.0.Column:SetScript(scriptType: "OnEnter"|"OnLeave"|"OnMouseDown"|"OnMouseUp"|"OnReceiveDrag", handler: fun(frame: Frame, ...any), arg?: unknown)
-  -> column: LibQTip-2.0.Column
+function LibQTip-2.0.Column:SetTextColor(r, g, b, a)
+  -> LibQTip-2.0.Column
 ```
 
-@*param* `scriptType` — The ScriptType to assign to the Column.
+Sets the text color for every Cell in the Column.
 
-@*param* `handler` — The function called when the script is run. Parameters conform to the given ScriptType.
+**Parameters:**
 
-@*param* `arg` — Data to be passed to the script function.
+| Name | Type | Description |
+|------|------|-------------|
+| `r` | `number` | Red color value of the Cell's text. Defaults to the red value of the Cell's FontString. |
+| `g` | `number` | Green color value of the Cell's text. Defaults to the green value of the Cell's FontString. |
+| `b` | `number` | Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString. |
+| `a` | `number` | Alpha level of the Cell's text. Defaults to 1. |
 
-```lua
-scriptType:
-    | "OnEnter"
-    | "OnLeave"
-    | "OnMouseDown"
-    | "OnMouseUp"
-    | "OnReceiveDrag"
-```
+**Returns:**
 
-## SetTextColor
+| Name | Type | Description |
+|------|------|-------------|
+| `column` | `LibQTip-2.0.Column` |  |
 
-
-```lua
-(method) LibQTip-2.0.Column:SetTextColor(r?: number, g?: number, b?: number, a?: number)
-  -> column: LibQTip-2.0.Column
-```
-
- Sets the text color for every Cell in the Column.
-
-@*param* `r` — Red color value of the Cell's text. Defaults to the red value of the Cell's FontString.
-
-@*param* `g` — Green color value of the Cell's text. Defaults to the green value of the Cell's FontString.
-
-@*param* `b` — Blue color value of the Cell's text. Defaults to the blue value of the Cell's FontString.
-
-@*param* `a` — Alpha level of the Cell's text. Defaults to 1.
-
-## Tooltip
-
-
-```lua
-LibQTip-2.0.Tooltip
-```
-
-The Column's Tooltip.
-
-## Width
-
-
-```lua
-number
-```
-
-Width, in pixels.
