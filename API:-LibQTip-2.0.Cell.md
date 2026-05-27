@@ -4,17 +4,17 @@ Inherits: [LibQTip-2.0.ScriptFrame](LibQTip-2.0.ScriptFrame.md), BackdropTemplat
 
 | Name | Type | Description |
 |------|------|-------------|
-| CellProvider | `LibQTip-2.0.CellProvider` |  |
-| ColSpan | `number` |  |
-| ColumnIndex | `number` |  |
-| FontString | `FontString` |  |
-| HorizontalJustification | `"LEFT" \| "RIGHT" \| "CENTER"` |  |
-| LeftPadding | `number` |  |
-| MaxWidth | `number?` |  |
-| MinWidth | `number?` |  |
-| RightPadding | `number` |  |
-| RowIndex | `number` |  |
-| Tooltip | `LibQTip-2.0.Tooltip` |  |
+| CellProvider | `LibQTip-2.0.CellProvider` | The CellProvider responsible for Cells of this type. |
+| ColSpan | `number` | The number of columns the cell will span. Defaults to 1. |
+| ColumnIndex | `number` | The Column index of Cell. |
+| FontString | `FontString` | The FontString used to set and display textual values on the Cell. |
+| HorizontalJustification | `"LEFT" \| "RIGHT" \| "CENTER"` | Cell-specific justification to use ("CENTER", "LEFT" or "RIGHT"). Defaults to the justification of the Column where the Cell resides. |
+| LeftPadding | `number` | Pixel padding on the left side of the Cell's value. Defaults to 0. |
+| MaxWidth | `number?` | The maximum width (in pixels) of the Cell. If the Cell's value is textual and exceeds this width, it will wrap to a new line. Must not be less than the value of MinWidth. |
+| MinWidth | `number?` | The minimum width (in pixels) of the Cell. Must not exceed the value of MaxWidth. |
+| RightPadding | `number` | Pixel padding on the right side of the Cell's value. Defaults to 0. |
+| RowIndex | `number` | The Row index of Cell. |
+| Tooltip | `LibQTip-2.0.Tooltip` | The Tooltip this Cell belongs to. |
 
 ## Methods
 
