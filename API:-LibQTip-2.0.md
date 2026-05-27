@@ -1,256 +1,222 @@
-# Library
+## Fields
 
-## AcquireTooltip
+| Name | Type | Description |
+|------|------|-------------|
+| CallbackRegistry | `LibQTip-2.0.CallbackRegistry` | CallbackHandler-1.0 interface. |
+| CellMetatable | `table<"__index", LibQTip-2.0.Cell>` | The base metatable for all Cells. |
+| CellPrototype | `LibQTip-2.0.Cell` | The prototype all Cells are derived from. |
+| CellProviderKeys | `string[]` | List of registered CellProviders, sorted alphabetically. |
+| CellProviderMetatable | `table<"__index", LibQTip-2.0.CellProvider>` | The base metatable for all CellProviders. |
+| CellProviderPrototype | `LibQTip-2.0.CellProvider` | The prototype all CellProviders are derived from. |
+| CellProviderRegistry | `table<string, LibQTip-2.0.CellProvider?>` | Registered CellProviders. |
+| DefaultCellPrototype | `LibQTip-2.0.Cell` | The library default Cell interface. |
+| DefaultCellProvider | `LibQTip-2.0.CellProvider` | The library default CellProvider interface. |
+| FrameMetatable | `table<"__index", Frame>` | Used for default Frame methods. |
+| ScriptManager | `LibQTip-2.0.ScriptManager` | Manages all library Script interactions. |
+| TooltipManager | `LibQTip-2.0.TooltipManager` | Manages all library Tooltip interactions. |
 
+## Methods
+
+### AcquireTooltip
 
 ```lua
-(method) LibQTip-2.0:AcquireTooltip(key: string, numColumns?: number, ...JustifyHorizontal)
+function LibQTip-2.0:AcquireTooltip(key, numColumns, ...)
   -> LibQTip-2.0.Tooltip
 ```
 
- Create or retrieve the Tooltip with the given key.
+Create or retrieve the Tooltip with the given key.
+If additional arguments are passed, they are passed to :SetColumnLayout for the acquired Tooltip.
+***
+Example Tooltip with 5 Columns justified as left, center, left, left, left:
+``` lua
+local tooltip = LibStub('LibQTip-2.0'):Acquire('MyFooBarTooltip', 5, "LEFT", "CENTER")
+```
+***
 
- If additional arguments are passed, they are passed to :SetColumnLayout for the acquired Tooltip.
+**Parameters:**
 
-@*param* `key` — The Tooltip key. A key unique to this Tooltip should be provided to avoid conflicts.
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` | The Tooltip key. A key unique to this Tooltip should be provided to avoid conflicts. |
+| `numColumns` | `number` | Minimum number of Columns |
+| `...` | `JustifyHorizontal` | Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT". |
 
-@*param* `numColumns` — Minimum number of Columns
+**Returns:**
 
-@*param* `...` — Column horizontal justifications ("CENTER", "LEFT" or "RIGHT"). Defaults to "LEFT".
+| Type | Description |
+|------|-------------|
+| `LibQTip-2.0.Tooltip` |  |
 
- ***
- Example Tooltip with 5 Columns justified as left, center, left, left, left:
- ``` lua
- local tooltip = LibStub('LibQTip-2.0'):Acquire('MyFooBarTooltip', 5, "LEFT", "CENTER")
- ```
- ***
-
-## CallbackRegistry
-
+### CellProviderPairs
 
 ```lua
-LibQTip-2.0.CallbackRegistry
+function LibQTip-2.0:CellProviderPairs()
+  -> ...any
 ```
 
-CallbackHandler-1.0 interface.
+Return an iterator on the registered CellProviders.
 
-## CellMetatable
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `...any` |  |
+
+### CreateCellProvider
 
 ```lua
-table<"__index", LibQTip-2.0.Cell>
+function LibQTip-2.0:CreateCellProvider(templateCellProvider)
+  -> LibQTip-2.0.CreateCellProviderValues
 ```
 
-The base metatable for all Cells.
+Creates a new CellProvider, using an existing CellProvider or the LibQTip-2.0 default CellProvider as a template.
 
-## CellPrototype
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `templateCellProvider` | `LibQTip-2.0.CellProvider` | An existing CellProvider used as a template for the new CellProvider. |
+
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `values` | `LibQTip-2.0.CreateCellProviderValues` |  |
+
+### GetCellProvider
 
 ```lua
-LibQTip-2.0.Cell
+function LibQTip-2.0:GetCellProvider(key)
+  -> LibQTip-2.0.CellProvider?
 ```
 
-The prototype all Cells are derived from.
+Retrieves a registered CellProvider using the provided key.
 
-## CellProviderKeys
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` | The CellProvider key. |
+
+**Returns:**
+
+| Type | Description |
+|------|-------------|
+| `LibQTip-2.0.CellProvider?` |  |
+
+### GetCellProviderKeys
 
 ```lua
-string[]
+function LibQTip-2.0:GetCellProviderKeys()
+  -> string[]
 ```
 
-List of registered CellProviders, sorted alphabetically.
+Returns an alphabetically-sorted list of all registered CellProvider keys.
 
-## CellProviderMetatable
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `string[]` |  |
 
-```lua
-table<"__index", LibQTip-2.0.CellProvider>
-```
-
-The base metatable for all CellProviders.
-
-## CellProviderPairs
-
+### IsAcquiredTooltip
 
 ```lua
-(method) LibQTip-2.0:CellProviderPairs()
-  -> fun(table: table<<K>, <V>>, index?: <K>):<K>, <V>
-  2. table<string, LibQTip-2.0.CellProvider|nil>
-```
-
- Return an iterator on the registered CellProviders.
-
-## CellProviderPrototype
-
-
-```lua
-LibQTip-2.0.CellProvider
-```
-
-The prototype all CellProviders are derived from.
-
-## CellProviderRegistry
-
-
-```lua
-table<string, LibQTip-2.0.CellProvider|nil>
-```
-
-Registered CellProviders.
-
-## CreateCellProvider
-
-
-```lua
-(method) LibQTip-2.0:CreateCellProvider(templateCellProvider?: LibQTip-2.0.CellProvider)
-  -> values: LibQTip-2.0.CreateCellProviderValues
-```
-
- Creates a new CellProvider, using an existing CellProvider or the LibQTip-2.0 default CellProvider as a template.
-
-@*param* `templateCellProvider` — An existing CellProvider used as a template for the new CellProvider.
-
-@*return* `values` — The new CellProvider, new Cell prototype, and base Cell prototype.
-
-## DefaultCellPrototype
-
-
-```lua
-LibQTip-2.0.Cell
-```
-
-The library default Cell interface.
-
-## DefaultCellProvider
-
-
-```lua
-LibQTip-2.0.CellProvider
-```
-
-The library default CellProvider interface.
-
-## FrameMetatable
-
-
-```lua
-table<"__index", Frame>
-```
-
-Used for default Frame methods.
-
-## GetCellProvider
-
-
-```lua
-(method) LibQTip-2.0:GetCellProvider(key: string)
-  -> LibQTip-2.0.CellProvider|nil
-```
-
- Retrieves a registered CellProvider using the provided key.
-
-@*param* `key` — The CellProvider key.
-
-## GetCellProviderKeys
-
-
-```lua
-(method) LibQTip-2.0:GetCellProviderKeys()
-  -> LibQTip-2.0.CellProvider[]
-```
-
- Returns an alphabetically-sorted list of all registered CellProvider keys.
-
-## IsAcquiredTooltip
-
-
-```lua
-(method) LibQTip-2.0:IsAcquiredTooltip(key: string)
+function LibQTip-2.0:IsAcquiredTooltip(key)
   -> boolean
 ```
 
- Check if a Tooltip has been acquired with the specified key.
+Check if a Tooltip has been acquired with the specified key.
 
-@*param* `key` — The Tooltip key.
+**Parameters:**
 
-## RegisterCallback
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` | The Tooltip key. |
 
+**Returns:**
 
-```lua
-fun(target: table, eventName: "OnRegisterCellProvider"|"OnReleaseTooltip", handler: string|fun(eventName: "OnRegisterCellProvider"|"OnReleaseTooltip", ...unknown))
-```
+| Type | Description |
+|------|-------------|
+| `boolean` |  |
 
-CallbackHandler-1.0 interface.
-
-## RegisterCellProvider
-
-
-```lua
-(method) LibQTip-2.0:RegisterCellProvider(key: string, cellProvider: LibQTip-2.0.CellProvider)
-  -> isSuccess: boolean
-```
-
- Registers a CellProvider using the provided key. Registration fails if the key has already been used.
-
-@*param* `key` — The CellProvider key.
-
-@*param* `cellProvider` — The CellProvider to register.
-
-@*return* `isSuccess` — Whether or not the CellProvider was successfully registered.
-
-## ReleaseTooltip
-
+### RegisterCellProvider
 
 ```lua
-(method) LibQTip-2.0:ReleaseTooltip(tooltip: LibQTip-2.0.Tooltip)
+function LibQTip-2.0:RegisterCellProvider(key, cellProvider)
+  -> boolean
 ```
 
- Return an acquired Tooltip to the heap. The Tooltip is cleared and hidden.
+Registers a CellProvider using the provided key. Registration fails if the key has already been used.
 
-@*param* `tooltip` — The Tooltip to release. Any invalid values are silently ignored.
+**Parameters:**
 
-## ScriptManager
+| Name | Type | Description |
+|------|------|-------------|
+| `key` | `string` | The CellProvider key. |
+| `cellProvider` | `LibQTip-2.0.CellProvider` | The CellProvider to register. |
 
+**Returns:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `isSuccess` | `boolean` |  |
+
+### ReleaseTooltip
 
 ```lua
-LibQTip-2.0.ScriptManager
+function LibQTip-2.0:ReleaseTooltip(tooltip)
 ```
 
-Manages all library Script interactions.
+Return an acquired Tooltip to the heap. The Tooltip is cleared and hidden.
 
-## TooltipManager
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `tooltip` | `LibQTip-2.0.Tooltip` | The Tooltip to release. Any invalid values are silently ignored. |
+
+### TooltipPairs
 
 ```lua
-LibQTip-2.0.TooltipManager
+function LibQTip-2.0:TooltipPairs()
+  -> ...any
 ```
 
-Manages all library Tooltip interactions.
+Return an iterator on the acquired Tooltips.
 
-## TooltipPairs
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `...any` |  |
+
+## Functions
+
+### RegisterCallback
 
 ```lua
-(method) LibQTip-2.0:TooltipPairs()
-  -> fun(table: table<<K>, <V>>, index?: <K>):<K>, <V>
-  2. table<string, LibQTip-2.0.Tooltip|nil>
+function LibQTip-2.0.RegisterCallback(target, eventName, handler)
 ```
 
- Return an iterator on the acquired Tooltips.
+**Parameters:**
 
-## UnregisterCallback
+| Name | Type | Description |
+|------|------|-------------|
+| `target` | `table` |  |
+| `eventName` | `LibQTip-2.0.EventName` |  |
+| `handler` | `string \| fun(eventName: LibQTip-2.0.EventName, ...: unknown, ...)` |  |
 
+### UnregisterCallback
 
 ```lua
-fun(target: table, eventName: "OnRegisterCellProvider"|"OnReleaseTooltip")
+function LibQTip-2.0.UnregisterCallback(target, eventName)
 ```
 
-CallbackHandler-1.0 interface.
+**Parameters:**
 
-## Version
+| Name | Type | Description |
+|------|------|-------------|
+| `target` | `table` |  |
+| `eventName` | `LibQTip-2.0.EventName` |  |
 
-
-```lua
-table
-```
