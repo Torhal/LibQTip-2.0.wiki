@@ -1,88 +1,73 @@
-# CellProvider
+## Fields
 
-## AcquireCell
+| Name | Type | Description |
+|------|------|-------------|
+| CellHeap | `LibQTip-2.0.Cell[]` | Cells available for reuse. |
+| CellMetatable | `table<"__index", LibQTip-2.0.Cell>` | The metatable for all Cells from this CellProvider. |
+| CellPrototype | `LibQTip-2.0.Cell` | The prototype for all Cells from this CellProvider. |
+| Cells | `table<LibQTip-2.0.Cell, true?>` | Cells currently in use. |
 
+## Methods
 
-```lua
-(method) LibQTip-2.0.CellProvider:AcquireCell()
-  -> cell: LibQTip-2.0.Cell
-```
-
- Acquire a new cell to be displayed in the Tooltip.
-
- LibQTip manages parent, framelevel, anchors, visibility and size of the Cell.
-
-@*return* `cell` — The acquired cell.
-
-## CellHeap
-
+### AcquireCell
 
 ```lua
-LibQTip-2.0.Cell[]
+function LibQTip-2.0.CellProvider:AcquireCell()
+  -> LibQTip-2.0.Cell
 ```
 
-Cells available for reuse.
+Acquire a new cell to be displayed in the Tooltip.
+LibQTip manages parent, frame level, anchors, visibility and size of the Cell.
 
-## CellMetatable
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` |  |
+
+### CellPairs
 
 ```lua
-table<"__index", LibQTip-2.0.Cell>
+function LibQTip-2.0.CellProvider:CellPairs()
+  -> fun(tooltip: table<LibQTip-2.0.Cell, true?>, index?: LibQTip-2.0.Cell):LibQTip-2.0.Cell, true?, table<LibQTip-2.0.Cell, true?>
 ```
 
-The metatable for all Cells from this CellProvider.
+Return an iterator on currently acquired Cells.
 
-## CellPairs
+**Returns:**
 
+| Type | Description |
+|------|-------------|
+| `fun(tooltip: table<LibQTip-2.0.Cell, true?>, index?: LibQTip-2.0.Cell):LibQTip-2.0.Cell, true?` |  |
+| `table<LibQTip-2.0.Cell, true?>` |  |
+
+### GetCellPrototype
 
 ```lua
-(method) LibQTip-2.0.CellProvider:CellPairs()
-  -> fun(tooltip: table<LibQTip-2.0.Cell, true|nil>, index?: LibQTip-2.0.Cell):LibQTip-2.0.Cell, true|nil
-  2. table<LibQTip-2.0.Cell, true|nil>
+function LibQTip-2.0.CellProvider:GetCellPrototype()
+  -> LibQTip-2.0.Cell, table<"__index", LibQTip-2.0.Cell>
 ```
 
- Return an iterator on currently acquired Cells.
+Return the prototype and metatable used to create new Cells.
 
-## CellPrototype
+**Returns:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `cellPrototype` | `LibQTip-2.0.Cell` |  |
+| `cellMetatable` | `table<"__index", LibQTip-2.0.Cell>` |  |
+
+### ReleaseCell
 
 ```lua
-LibQTip-2.0.Cell
+function LibQTip-2.0.CellProvider:ReleaseCell(cell)
 ```
 
-The prototype for all Cells from this CellProvider.
+Release a Cell that LibQTip is no longer using. The Cell has already been hidden, unanchored and orphaned by LibQTip.
 
-## Cells
+**Parameters:**
 
+| Name | Type | Description |
+|------|------|-------------|
+| `cell` | `LibQTip-2.0.Cell` | The Cell to release. |
 
-```lua
-table<LibQTip-2.0.Cell, true|nil>
-```
-
-Cells currently in use.
-
-## GetCellPrototype
-
-
-```lua
-(method) LibQTip-2.0.CellProvider:GetCellPrototype()
-  -> cellPrototype: LibQTip-2.0.Cell
-  2. cellMetatable: table<"__index", LibQTip-2.0.Cell>
-```
-
- Return the prototype and metatable used to create new Cells.
-
-@*return* `cellPrototype` — The prototype on which Cells are based.
-
-@*return* `cellMetatable` — The metatable used to create a new Cell.
-
-## ReleaseCell
-
-
-```lua
-(method) LibQTip-2.0.CellProvider:ReleaseCell(cell: LibQTip-2.0.Cell)
-```
-
- Release a Cell that LibQTip is no longer using. The Cell has already been hidden, unanchored and orphaned by LibQTip.
-
-@*param* `cell` — The Cell to release.
